@@ -16,6 +16,7 @@ public :
 private :
 	//Fonctions
 	void MoveBoatInsideBoard(int currentPlacingBoat, int dirI, int dirJ);
+	void GetCoordinateFromString();
 
 	//Instances
 	BoardBoat m_instanceBoardBoat;

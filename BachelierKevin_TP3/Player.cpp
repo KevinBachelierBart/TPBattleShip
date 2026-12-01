@@ -145,31 +145,20 @@ void Player::Attack()
 
     cout << "+--------------------------------------+" << endl;
     cout << "|    Choisis une coordonnee de tir     |" << endl;
+    cout << "|             Exemple : B4             |" << endl;
     cout << "+--------------------------------------+" << endl;
     cin >> m_coordinateAttack;
     
+    int CoordinateLine = std::toupper(m_coordinateAttack[0]) - 'A';
+    // CoordinateLine = std::toupper(CoordinateLine) - 'A';
+    int CoordinateColumn = m_coordinateAttack[1] - '0';
 
-    if (_kbhit()) // _kbhit() = detect si y'a unw touche appuyee sur le clavier
-    {
-        char c = _getch();
-        // int i = (int)(c - 65);
-        if (c == 'w')
-        {
+    cout << "Tes coordonnees = [" << CoordinateLine << ";" << CoordinateColumn << "]" << endl;
+    // int i = (int)(c - 65);
+    cout << "m_coordinateAttack[0] = " << m_coordinateAttack[0] << endl;
 
-        }
-        if (c == 'a')
-        {
 
-        }
-        if (c == 's')
-        {
-
-        }
-        if (c == 'd')
-        {
-
-        }
-    }
+    
     system("pause");
 
 }
