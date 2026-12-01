@@ -21,7 +21,7 @@ void BoardBoat::Init() //Creation d un tableau de 2 vectors
 
 void BoardBoat::Print()//Ce tableau se printera pas sans le Init 
 {
-	cout << "====================BOATS BOARD======================" << endl;
+	cout << "====================BOATS BOARD======================" << endl << "   ";
 	for (int j = 0; j < m_boardBoat.size(); j++)
 	{
 		cout << " " << j << "  ";
@@ -29,7 +29,7 @@ void BoardBoat::Print()//Ce tableau se printera pas sans le Init
 	cout << endl;
 	for (int i = 0; i < m_boardBoat.size(); i++)
 	{
-		cout << "| ";
+		cout << (char)(i+65) << " | ";
 		for (int j = 0; j < m_boardBoat[i].size(); j++)
 		{
 			if (m_boardBoat[i][j] == 'B')
@@ -49,7 +49,7 @@ void BoardBoat::Print()//Ce tableau se printera pas sans le Init
 
 
 		}
-		cout << endl << "|-------------------------------------------|" << endl;
+		cout << endl << "  |---------------------------------------|" << endl;
 	}
 }
 
@@ -76,6 +76,16 @@ void BoardBoat::SaveBoatLocation(int iStart, int jStart, int iEnd, int jEnd)
 	
 	}
 }
+/*
+
+vector<vector<pair<int, int>> boatPositions;
+ [ ]
+ boatPositions.push_back(vector<pair<int, int>>());
+ [ [] ]
+ boatPositions[0].push_back(pair<int, int>(5, 5));
+ [ [ (5. 5), (5, 4), (5, 3) ] ]
+
+*/
 
 bool BoardBoat::IsValidCase(int iChecked, int jChecked)
 {
@@ -85,25 +95,16 @@ bool BoardBoat::IsValidCase(int iChecked, int jChecked)
 	}
 
 	return true;
-
-	//if (m_boardBoat[iChecked][jChecked] != 'B')
-	//{
-	//	//cout << "Tu as checke" << iChecked << "|" << jChecked << " et elle est libre" << endl;
-	//	return true;//Case is free
-	//}
-
-	//return false;
-	
 }
 
 bool BoardBoat::IsInsideBoard(int iChecked, int jChecked)
 {
 	//check quand tu peux pas y aller
-	if (iChecked > m_boardBoat.size() || iChecked < 0)// si iChecked >= m_boardBoat.size()
+	if (iChecked >= m_boardBoat.size() || iChecked < 0)// si iChecked >= m_boardBoat.size()
 	{
 		return false;//tu es a l'ext du board
 	}
-	if (jChecked > m_boardBoat[iChecked].size() || jChecked < 0)
+	if (jChecked >= m_boardBoat[iChecked].size() || jChecked < 0)
 	{
 		return false;//tu es a l'ext du board
 	}
@@ -111,3 +112,8 @@ bool BoardBoat::IsInsideBoard(int iChecked, int jChecked)
 	return true;
 
 }
+
+
+// tableau[2]
+// tableau = adresse memoire de lindice 0
+// tableau[2] = adresse memoire de lindice 0 + (2 x sizeof(int) = 8 cases)

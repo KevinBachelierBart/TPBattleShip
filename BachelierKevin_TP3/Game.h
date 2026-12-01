@@ -18,8 +18,11 @@ private :
 	
 
 	//Player choice
-	char charPlayerTurn = ' ';
-	bool playerTurn = false;
+	char m_charPlayerTurn = ' ';
+	bool m_playerTurn = false;
+
+	//Gameplay
+	bool m_GameOver;
 
 };
 

@@ -1,6 +1,7 @@
 #include "Player.h"
 #include <iostream>
 #include "conio.h"
+
 using namespace std;
 
 using std::cout;
@@ -29,7 +30,7 @@ void Player::PlaceBoats()
 	//----------------------------------------------------------------------------------------
     m_instanceBoardBoat.Print();
 
-    for (int boat = 0; boat <= 5; boat++)//Boucle permettant le decompte des bateaux 
+    for (int boat = 0; boat < 5; boat++)//Boucle permettant le decompte des bateaux 
     {
         //Creer un bateau de x taille sur le board a (0;0)
         for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++) 
@@ -45,8 +46,6 @@ void Player::PlaceBoats()
         cout << "B = Bateau" << endl;
 
         m_boatPlaced = false;
-        
-
         while (!m_boatPlaced)
         {
             int dirI = 0;
@@ -57,80 +56,35 @@ void Player::PlaceBoats()
             if (_kbhit()) // _kbhit() = detect si y'a unw touche appuyee sur le clavier
             {
                 char c = _getch();
-                if (c == 'w') // _getch() = prend le character qui a été appuyé sur le clavier
+
+
+                if (c == 'w')
                 {
-                    /*for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++)
-                    {
-                        m_instanceBoardBoat.SetCase(m_boatI, m_boatJ + sizeBoat, '~');
-                        //On met une vague sur chaque case du bateau
-                    }
-
-                    m_boatI--;
-
-                    for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++)
-                    {
-                        m_instanceBoardBoat.SetCase(m_boatI, m_boatJ + sizeBoat, 'B');
-                        //On met un B sur chaque case du bateau
-                    }
-
-                    system("cls");
-                    m_instanceBoardBoat.Print();*/
-                    //MoveBoatInsideBoard(boat, -1, 0);
                     projectedI--;
                     dirI = -1;
                 }
                 if (c == 'a')
                 {
-                    /*for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++)
-                    {
-                        m_instanceBoardBoat.SetCase(m_boatI, m_boatJ + sizeBoat, '~');
-                        //On met une vague sur chaque case du bateau
-                    }
-
-                    m_boatJ--;
-
-                    for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++)
-                    {
-                        m_instanceBoardBoat.SetCase(m_boatI, m_boatJ + sizeBoat, 'B');
-                        //On met un B sur chaque case du bateau
-
-                    }
-                    system("cls");
-                    m_instanceBoardBoat.Print();
-                    */
-                    //Check si tu es contre la border
                     projectedJ--;
                     dirJ = -1;
                 }
                 if (c == 's')
                 {
-                    /*
-                    for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++)
-                    {
-                        m_instanceBoardBoat.SetCase(m_boatI, m_boatJ + sizeBoat, '~');
-                        //On met une vague sur chaque case du bateau
-                    }
-
-                    m_boatI++;
-
-                    for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++)
-                    {
-                        m_instanceBoardBoat.SetCase(m_boatI, m_boatJ + sizeBoat, 'B');
-                        //On met un B sur chaque case du bateau
-
-                    system("cls");
-                    m_instanceBoardBoat.Print();
-                    }*/
                     projectedI++;
-                    dirI = +1;
-                    //if vertical ajouter longueur bateau
-                    //MoveBoatInsideBoard(boat, 1, 0);
+                    dirI = 1;
                 }
                 if (c == 'd')
                 {
-                   //MoveBoatInsideBoard(boat, 0, +1);
-                    projectedJ += m_BoatsArray[boat]+1;
-                    dirJ = +1;
+                    projectedJ += m_BoatsArray[boat];
+                    dirJ = 1;
+                }
+                
+                if (c == 'r')
+                {
+                    cout << "Tu as presse R" << endl;
+                    cout << "Ton bateau B #" << boat + 1 << "mesure " << m_BoatsArray[boat] <<"blocs" << endl;
+                    system("pause");
+
                 }
 
                 if (m_instanceBoardBoat.IsValidCase(projectedI, projectedJ))
@@ -150,9 +104,15 @@ void Player::PlaceBoats()
             }
         }
     }
+    system("cls");
+    cout << "\033[36m";
+    cout << "========================================" << endl;
+    cout << "                                        " << endl;
+    cout << "       TOUS TES BATEAUX SONT PLACES !   " << endl;
+    cout << "            MAINTENANT ON JOUE !        " << endl;
+    cout << "========================================" << endl;
+    cout << "\033[0m";
 }
-
-
 
 void Player::MoveBoatInsideBoard(int currentPlacingBoat, int dirI, int dirJ)
 {
@@ -175,5 +135,43 @@ void Player::MoveBoatInsideBoard(int currentPlacingBoat, int dirI, int dirJ)
     m_instanceBoardBoat.Print();
 }
 
+
+void Player::Attack()
+{
+    system("cls");
+    //----------------------------------------------------------------------------------------
+    cout << "\033[36m"; cout << "****** Tu es actuellement dans Player::Attack() ********"; cout << "\033[0m"; cout << "" << endl;
+    //----------------------------------------------------------------------------------------
+
+    cout << "+--------------------------------------+" << endl;
+    cout << "|    Choisis une coordonnee de tir     |" << endl;
+    cout << "+--------------------------------------+" << endl;
+    cin >> m_coordinateAttack;
+    
+
+    if (_kbhit()) // _kbhit() = detect si y'a unw touche appuyee sur le clavier
+    {
+        char c = _getch();
+        // int i = (int)(c - 65);
+        if (c == 'w')
+        {
+
+        }
+        if (c == 'a')
+        {
+
+        }
+        if (c == 's')
+        {
+
+        }
+        if (c == 'd')
+        {
+
+        }
+    }
+    system("pause");
+
+}
 
 

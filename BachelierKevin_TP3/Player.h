@@ -1,6 +1,7 @@
 #pragma once
 #include "BoardBoat.h"
 #include "BoardAttack.h"
+#include <string>
 
 class Player
 {
@@ -8,15 +9,13 @@ public :
 	void InitPlayerBoard();
 	void PrintBoards();
 	void PlaceBoats();
-	
-	//Void Attack();
+	void Attack();
 	// bool void HitAt(); Blesser Hurt
 
 
 private :
 	//Fonctions
 	void MoveBoatInsideBoard(int currentPlacingBoat, int dirI, int dirJ);
-	void CheckBordersBoard(int currentPlacingBoat);
 
 	//Instances
 	BoardBoat m_instanceBoardBoat;
@@ -26,6 +25,7 @@ private :
 	bool m_boatPlaced = false;
 	int m_boatI = 0;//Position i
 	int m_boatJ = 0;//position j
+	std::string m_coordinateAttack;
 
 	//MyBoats
 	// currentPlacing boat{0,1,2,3,4}
