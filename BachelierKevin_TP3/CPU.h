@@ -1,18 +1,21 @@
 #pragma once
+#include <iostream>
 #include "BoardBoat.h"
 #include "BoardAttack.h"
 using std::pair;
-
+using std::cout;
+using std::cin;
+using std::endl;
 
 class CPU
 {
 public:
 	void InitCPUBoard();
-	void PrintBoards();
+	void PrintCPUBoards();
 	void PlaceCPUBoats();
 private :
-	pair<bool, int> RandomizeCase();
-
+	pair<int, int> RandomizeCase();
+	bool RandomizeDirection();
 
 	//Instances
 	BoardBoat m_instanceCPUBoardBoat;

@@ -50,6 +50,7 @@ void Game:: PreGameplay()
 
 	m_instancePlayer.PlaceBoats();
 	m_instanceCPU.PlaceCPUBoats();
+	m_instanceCPU.PrintCPUBoards();
 }
 
 void Game::PlayerChoice()
