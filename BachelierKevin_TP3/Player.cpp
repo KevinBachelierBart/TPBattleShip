@@ -2,11 +2,11 @@
 #include <iostream>
 #include "conio.h"
 
-using namespace std;
-
 using std::cout;
 using std::cin;
 using std::endl;
+
+using std::pair;
 
 void Player::InitPlayerBoard() 
 {
@@ -107,7 +107,6 @@ void Player::PlaceBoats()
     system("cls");
     cout << "\033[36m";
     cout << "========================================" << endl;
-    cout << "                                        " << endl;
     cout << "       TOUS TES BATEAUX SONT PLACES !   " << endl;
     cout << "            MAINTENANT ON JOUE !        " << endl;
     cout << "========================================" << endl;
@@ -135,32 +134,36 @@ void Player::MoveBoatInsideBoard(int currentPlacingBoat, int dirI, int dirJ)
     m_instanceBoardBoat.Print();
 }
 
-
-void Player::Attack()
+pair<int,int> Player::Attack()
 {
-    system("cls");
     //----------------------------------------------------------------------------------------
     cout << "\033[36m"; cout << "****** Tu es actuellement dans Player::Attack() ********"; cout << "\033[0m"; cout << "" << endl;
     //----------------------------------------------------------------------------------------
 
-    cout << "+--------------------------------------+" << endl;
-    cout << "|    Choisis une coordonnee de tir     |" << endl;
-    cout << "|             Exemple : B4             |" << endl;
-    cout << "+--------------------------------------+" << endl;
-    cin >> m_coordinateAttack;
+    int CoordinateLine = -1;
+    int CoordinateColumn;
+    do 
+    {
+        system("cls");
+
+        cout << "+--------------------------------------+" << endl;
+        cout << "|    Choisis une coordonnee de tir     |" << endl;
+        cout << "|             Exemple : B4             |" << endl;
+        cout << "+--------------------------------------+" << endl;
+        cin >> m_coordinateAttack;
+
+        CoordinateLine = std::toupper(m_coordinateAttack[0]) - 'A';//Tranforme la minuscule si le cas en MAJ - string A et ca renvoie un int
+        CoordinateColumn = m_coordinateAttack[1] - '0'; 
+
+    } while ((CoordinateLine < 0 || CoordinateLine >10) && (CoordinateColumn <0 || CoordinateColumn >10));
     
-    int CoordinateLine = std::toupper(m_coordinateAttack[0]) - 'A';
-    // CoordinateLine = std::toupper(CoordinateLine) - 'A';
-    int CoordinateColumn = m_coordinateAttack[1] - '0';
+    return pair<int, int>(CoordinateLine, CoordinateColumn);
 
-    cout << "Tes coordonnees = [" << CoordinateLine << ";" << CoordinateColumn << "]" << endl;
-    // int i = (int)(c - 65);
-    cout << "m_coordinateAttack[0] = " << m_coordinateAttack[0] << endl;
+}
 
-
-    
-    system("pause");
-
+bool Player::CheckShootValid(int Line, int Column)
+{
+    return true;
 }
 
 

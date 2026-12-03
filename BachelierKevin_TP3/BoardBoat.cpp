@@ -76,16 +76,6 @@ void BoardBoat::SaveBoatLocation(int iStart, int jStart, int iEnd, int jEnd)
 	
 	}
 }
-/*
-
-vector<vector<pair<int, int>> boatPositions;
- [ ]
- boatPositions.push_back(vector<pair<int, int>>());
- [ [] ]
- boatPositions[0].push_back(pair<int, int>(5, 5));
- [ [ (5. 5), (5, 4), (5, 3) ] ]
-
-*/
 
 bool BoardBoat::IsValidCase(int iChecked, int jChecked)
 {
@@ -113,7 +103,3 @@ bool BoardBoat::IsInsideBoard(int iChecked, int jChecked)
 
 }
 
-
-// tableau[2]
-// tableau = adresse memoire de lindice 0
-// tableau[2] = adresse memoire de lindice 0 + (2 x sizeof(int) = 8 cases)

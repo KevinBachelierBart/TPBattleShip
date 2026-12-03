@@ -1,6 +1,7 @@
 #pragma once
 #include "BoardBoat.h"
 #include "Player.h"
+#include "CPU.h"
 
 class Game
 {
@@ -10,11 +11,10 @@ public:
 	void PlayerChoice();
 	void PreGameplay();
 	void Gameplay();
-
+	void Endgame();
 private :
-	//Tableau de ma classe Player
 	Player m_instancePlayer;
-
+	CPU m_instanceCPU;
 	
 
 	//Player choice
@@ -26,3 +26,15 @@ private :
 
 };
 
+
+//MAX TIPS :
+/*
+
+vector<vector<pair<int, int>> boatPositions;
+ [ ]
+ boatPositions.push_back(vector<pair<int, int>>());
+ [ [] ]
+ boatPositions[0].push_back(pair<int, int>(5, 5));
+ [ [ (5. 5), (5, 4), (5, 3) ] ]
+
+*/

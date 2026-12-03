@@ -1,9 +1,9 @@
 #include <iostream>;
 #include "Game.h"//Accede au 
 
-
 using std::cout;
 using std::endl;
+
 
 
 void main()
@@ -27,8 +27,6 @@ void main()
 	cout << "\033[0m";
 	cout << "" << endl;
 	
-
-
 	Game myGameClass;
 	myGameClass.Run();
 }

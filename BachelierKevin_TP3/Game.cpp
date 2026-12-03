@@ -1,5 +1,7 @@
 #include <iostream>
 #include "Game.h"
+#include <windows.h> // for sleep
+
 
 using std::cout;
 using std::cin;
@@ -19,7 +21,7 @@ void Game::Run()
 	
 	Gameplay();//Deroulement de la partie
 
-
+	Endgame();
 }
 //****************************************************************************************************************
 //****************************************************************************************************************
@@ -32,6 +34,7 @@ void Game::Init()
 	//----------------------------------------------------------------------------------------
 	
 	m_instancePlayer.InitPlayerBoard();
+	m_instanceCPU.InitCPUBoard();
 
 	//----------------------------------------------------------------------------------------
 	cout << "\033[36m"; cout << "INITIALIZATION OVER"; cout << "\033[0m"; cout << "" << endl;
@@ -46,6 +49,7 @@ void Game:: PreGameplay()
 	//----------------------------------------------------------------------------------------
 
 	m_instancePlayer.PlaceBoats();
+	m_instanceCPU.PlaceCPUBoats();
 }
 
 void Game::PlayerChoice()
@@ -82,16 +86,40 @@ void Game:: Gameplay()
 		{
 			cout << "Joueur joue" << endl;
 
-			m_instancePlayer.Attack();
-			//Joueur choisit une case ou tirer
+			pair<int, int> attackTarget = m_instancePlayer.Attack();
+			string text = "Missile parti vers [" + std::to_string(attackTarget.first) + ";" + std::to_string(attackTarget.second) + "]";
+			int currentLetter = 1;
+			while (currentLetter <= text.size()) 
+			{
+				system("cls");
+				for (int i = 0; i < currentLetter; i++)
+				{
+					cout << text[i];
+				}
+				Sleep(50);
+				currentLetter++;
+			}
+			
+
+			//Bool CPUTouche
+			//Board attack refresh 
+			system("pause");
+
 		}
 		else
 		{
 			cout << "AI joue" << endl;
 		}
+		
+		m_playerTurn = !m_playerTurn;
 
 
 	//}
 	system("pause");
+
+}
+
+void Game::Endgame() 
+{
 
 }
