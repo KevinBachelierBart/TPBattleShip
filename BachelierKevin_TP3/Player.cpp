@@ -10,8 +10,6 @@ void Player::InitPlayerBoard()
 {
 	m_instanceBoardBoat.Init();
 	m_instanceBoardAttack.Init();
-
-    m_instanceBoardBoat.SetCase(m_boatI, m_boatJ,'B');
 }
 
 void Player::PrintBoards() 
@@ -165,9 +163,37 @@ bool Player::CheckShootValid(int Line, int Column)
     return true;
 }
 
-void Player::WriteShotInBoard(pair <int, int> Coordinates, char token)
+void Player::WriteShotInBoardAttack(pair <int, int> Coordinates, char token)
 {
     m_instanceBoardAttack.SetCase(Coordinates, token);
+}
+
+bool Player::IsTouched(pair<int, int> pairOfCoordinates) 
+{
+    if (m_instanceBoardBoat.IsCaseOccupied(pairOfCoordinates)) 
+    {
+        cout << "================================" << endl;
+        cout << "       !!! WARNING !!!" << endl;
+        cout << "       !!!  GOT IT !!!" << endl;
+        cout << "================================" << endl;
+
+        WriteShotInBoardBoat(pairOfCoordinates, 'X');
+        m_instanceBoardBoat.Print();
+        return true;
+    }
+    else 
+    {
+        cout << "Rate face de fion" << endl;
+        
+        WriteShotInBoardBoat(pairOfCoordinates, 'O');
+        m_instanceBoardBoat.Print();
+        return false;
+    }
+}
+
+void Player::WriteShotInBoardBoat(pair <int, int> Coordinates, char token)
+{
+    m_instanceBoardBoat.SetCase(Coordinates.first,Coordinates.second, token);
 }
 
 

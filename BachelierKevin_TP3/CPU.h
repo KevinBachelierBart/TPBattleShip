@@ -16,7 +16,12 @@ public:
 	void InitCPUBoard();
 	void PrintCPUBoards();
 	void PlaceCPUBoats();
+	void UpdateAttackBoard(pair<int, int>, bool playerIsTouched);
+
+
 	bool IsTouched(pair<int, int> pairOfCoordinates);
+	pair<int, int> AttackPlayer();
+
 private :
 	pair<int, int> RandomizeCase();
 	bool RandomizeDirection();
@@ -24,6 +29,9 @@ private :
 	//Instances
 	BoardBoat m_instanceCPUBoardBoat;
 	BoardAttack m_instanceCPUBoardAttack;
+
+	//Variables
+	bool m_hasTouchedPreviousTurn = false;
 
 	//HisBoats
 	// currentPlacing boat{0,1,2,3,4}

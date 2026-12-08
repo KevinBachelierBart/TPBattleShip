@@ -15,7 +15,9 @@ public :
 	void PrintBoards();
 	void PlaceBoats();
 	pair<int, int> Attack();
-	void WriteShotInBoard(pair <int, int> Coordinates, char token);
+	void WriteShotInBoardAttack(pair <int, int> Coordinates, char token);
+	void WriteShotInBoardBoat(pair <int, int> Coordinates, char token);
+	bool IsTouched(pair<int, int> pairOfCoordinates);
 	// bool void HitAt(); Blesser Hurt
 
 

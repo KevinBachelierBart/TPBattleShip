@@ -8,20 +8,43 @@ void CPU::InitCPUBoard()
 
 void CPU::PlaceCPUBoats() 
 {
-	for (int boat = 0; boat < 5; boat++) 
+	for (int boat = 0; boat < 5; )
 	{
+
+		pair<int, int> randomPair = RandomizeCase();
+		cout << "Bateau #" << boat << "tes coordonnes[" << randomPair.first << "; " << randomPair.second << "]" << endl;
+
+		bool isValidCases = true;
+		for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++) 
+		{
+			isValidCases = m_instanceCPUBoardBoat.IsValidCase(randomPair.first, randomPair.second + sizeBoat) && 
+						  !m_instanceCPUBoardBoat.IsCaseOccupied(pair<int, int>(randomPair.first, randomPair.second + sizeBoat));
+			if (!isValidCases)
+				break;
+
+		}
+		
+		if (isValidCases)
+		{
+			// place le bateau actuel
+			m_instanceCPUBoardBoat.SaveBoatLocation(randomPair.first, randomPair.second, randomPair.first, randomPair.second + m_BoatsArray[boat] - 1);
+			boat++;
+		}
+
+
+		/*RANDOMIZE
 		for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++)
 		{
-				m_instanceCPUBoardBoat.SetCase(boat, sizeBoat, 'B');
-		}
-		//RANDOMIZE
+			
+
+			m_instanceCPUBoardBoat.SetCase(randomLine.first, sizeBoat, 'B');
+			cout << "tu es lu" << sizeBoat << endl;
+		}*/
+		//	system("pause");
+		//
 		//if (RandomizeDirection())//horizontal 
 		//{
-		//	for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++)
-		//	{
-		//		pair<int, int> randomLine = RandomizeCase();
-		//		m_instanceCPUBoardBoat.SetCase(randomLine.first, sizeBoat, 'B');
-		//	}
+		//	
 		//}
 		//else //vertical
 		//{
@@ -49,6 +72,9 @@ pair<int, int> CPU::RandomizeCase()
 {
 	int randomLine = rand() % 10;
 	int randomColumn = rand() % 10;
+
+	cout << "randomLine : " << randomLine << endl;
+	cout << "randomColumn : " << randomColumn << endl;
 
 	return pair<int, int>(randomLine, randomColumn);
 }
@@ -97,4 +123,15 @@ bool CPU::IsTouched(pair<int, int> pairOfCoordinates)
 	
 }
 
+pair<int,int> CPU::AttackPlayer() 
+{
+	pair<int, int> coordinates = RandomizeCase();
+
+	return coordinates;
+}
+
+void CPU::UpdateAttackBoard(pair<int, int>, bool playerIsTouched) 
+{
+
+}
 

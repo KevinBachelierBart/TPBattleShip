@@ -38,9 +38,11 @@ void BoardBoat::Print()//Ce tableau se printera pas sans le Init
 			if (m_boardBoat[i][j] == '~')
 				cout << "\033[34m";
 
-			/*if (m_boardBoat[i][j] == 'O')
-				cout << "\033[36m";*/
+			if (m_boardBoat[i][j] == 'X')
+				cout << "\033[31m";
 
+			if (m_boardBoat[i][j] == 'O')
+				cout << "\033[33m";
 
 			cout << m_boardBoat[i][j];
 
@@ -64,16 +66,15 @@ void BoardBoat::SaveBoatLocation(int iStart, int jStart, int iEnd, int jEnd)
 	{
 		for (int j = jStart; j <= jEnd; j++)
 		{
-			m_boardBoat[iStart][j] = 'B';
+			SetCase(iStart, j, 'B');
 		}
 	}
 	else//Boat is vertical
 	{
 		for (int i = iStart; i <= iEnd; i++)
 		{
-			m_boardBoat[i][jStart] = 'B';
+			SetCase(i, jStart, 'B');
 		}
-	
 	}
 }
 
@@ -105,12 +106,5 @@ bool BoardBoat::IsInsideBoard(int iChecked, int jChecked)
 
 bool BoardBoat::IsCaseOccupied(pair<int, int> pairOfCoordinates)
 {
-	if (m_boardBoat[pairOfCoordinates.first][pairOfCoordinates.second] == 'B') 
-	{
-		return true;
-	}
-	else 
-	{
-		return false;
-	}
+	return m_boardBoat[pairOfCoordinates.first][pairOfCoordinates.second] == 'B';
 }

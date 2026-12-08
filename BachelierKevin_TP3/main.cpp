@@ -1,6 +1,9 @@
 #include <iostream>;
 #include "Game.h"//Accede au 
 
+//random
+#include <cstdlib>
+#include <ctime>
 using std::cout;
 using std::endl;
 
@@ -8,6 +11,8 @@ using std::endl;
 
 void main()
 {
+	srand(time(0));
+
 	cout << "\033[38;5;208m";
 	cout << "|------------------------------------------------------------------|" << endl;
 	cout << "|                              BATTLESHIP                          |" << endl;

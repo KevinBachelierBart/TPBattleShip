@@ -81,8 +81,9 @@ void Game:: Gameplay()
 	{
 		if (m_playerTurn)
 		{
-			cout << "Joueur joue" << endl;
-
+			cout << "+--------------------------------------+" << endl;
+			cout << "|            A TOI DE JOUER            |" << endl;
+			cout << "+--------------------------------------+" << endl;
 
 			pair<int, int> attackTarget = m_instancePlayer.Attack();
 
@@ -104,12 +105,17 @@ void Game:: Gameplay()
 			Sleep(1000);
 			#pragma endregion
 
-			char myChar = '/';
-			m_instancePlayer.WriteShotInBoard(attackTarget, m_instanceCPU.IsTouched(attackTarget) ? myChar = 'X' : 'O');//Putain c'est beau
+			m_instancePlayer.WriteShotInBoardAttack(attackTarget, m_instanceCPU.IsTouched(attackTarget) ? 'X' : 'O');//Putain c'est beau
 		}
 		else
 		{
-			cout << "AI joue" << endl;
+			pair<int, int> CPUAttackCoordinates = m_instanceCPU.AttackPlayer();
+			
+			//MAX comment faire pour garder les coordonnes du CPU et de savoir s il a touche ?
+			bool isTouched = m_instancePlayer.IsTouched(CPUAttackCoordinates);
+
+			m_instanceCPU.UpdateAttackBoard(CPUAttackCoordinates, isTouched);
+
 			system("pause");
 		}
 		
