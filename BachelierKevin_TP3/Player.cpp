@@ -145,6 +145,7 @@ pair<int,int> Player::Attack()
     do 
     {
         system("cls");
+        m_instanceBoardAttack.Print();
 
         cout << "+--------------------------------------+" << endl;
         cout << "|    Choisis une coordonnee de tir     |" << endl;

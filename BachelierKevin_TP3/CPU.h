@@ -13,6 +13,7 @@ public:
 	void InitCPUBoard();
 	void PrintCPUBoards();
 	void PlaceCPUBoats();
+	bool IsTouched(pair<int, int> pairOfCoordinates);
 private :
 	pair<int, int> RandomizeCase();
 	bool RandomizeDirection();

@@ -50,6 +50,8 @@ void Game:: PreGameplay()
 
 	m_instancePlayer.PlaceBoats();
 	m_instanceCPU.PlaceCPUBoats();
+	
+	//To delete
 	m_instanceCPU.PrintCPUBoards();
 }
 
@@ -87,10 +89,15 @@ void Game:: Gameplay()
 		{
 			cout << "Joueur joue" << endl;
 
+
 			pair<int, int> attackTarget = m_instancePlayer.Attack();
+
+			#pragma region Effect Missile
 			string text = "Missile parti vers [" + std::to_string(attackTarget.first) + ";" + std::to_string(attackTarget.second) + "]";
+			cout << endl;
+
 			int currentLetter = 1;
-			while (currentLetter <= text.size()) 
+			while (currentLetter <= text.size())
 			{
 				system("cls");
 				for (int i = 0; i < currentLetter; i++)
@@ -100,9 +107,10 @@ void Game:: Gameplay()
 				Sleep(50);
 				currentLetter++;
 			}
-			
+#pragma endregion
 
-			//Bool CPUTouche
+			m_instanceCPU.IsTouched(attackTarget);
+
 			//Board attack refresh 
 			system("pause");
 

@@ -10,24 +10,29 @@ void CPU::PlaceCPUBoats()
 {
 	for (int boat = 0; boat < 5; boat++) 
 	{
-		if (RandomizeDirection())//horizontal 
+		for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++)
 		{
-			for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++)
-			{
-				pair<int, int> randomLine = RandomizeCase();
-				m_instanceCPUBoardBoat.SetCase(randomLine.first, sizeBoat, 'B');
-			}
+				m_instanceCPUBoardBoat.SetCase(boat, sizeBoat, 'B');
 		}
-		else //vertical
-		{
-			
+		//RANDOMIZE
+		//if (RandomizeDirection())//horizontal 
+		//{
+		//	for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++)
+		//	{
+		//		pair<int, int> randomLine = RandomizeCase();
+		//		m_instanceCPUBoardBoat.SetCase(randomLine.first, sizeBoat, 'B');
+		//	}
+		//}
+		//else //vertical
+		//{
+		//	
 
-			for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++)
-			{
-				pair<int, int> randomColumn = RandomizeCase();
-				m_instanceCPUBoardBoat.SetCase(sizeBoat, randomColumn.second, 'B');
-			}
-		}
+		//	for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++)
+		//	{
+		//		pair<int, int> randomColumn = RandomizeCase();
+		//		m_instanceCPUBoardBoat.SetCase(sizeBoat, randomColumn.second, 'B');
+		//	}
+		//}
 		
 	}
 }
@@ -36,7 +41,7 @@ void CPU::PrintCPUBoards()
 {
 	m_instanceCPUBoardAttack.Print();
 	m_instanceCPUBoardBoat.Print();
-	cout << "ceci sont les tableaux de ton CPU";
+	cout << "\033[35m" << "ceci sont les tableaux de ton CPU" << "\033[0m" << endl;
 	system("pause");
 }
 
@@ -56,3 +61,15 @@ bool CPU::RandomizeDirection()
 
 	return isHorizontal;
 }
+
+bool CPU::IsTouched(pair<int, int> pairOfCoordinates)
+{
+	if (m_instanceCPUBoardBoat.IsCaseOccupied(pairOfCoordinates))
+	{
+		cout << "La case est prise vieux tocard" << endl;
+	}
+	//Verifie la position
+	return false;
+}
+
+

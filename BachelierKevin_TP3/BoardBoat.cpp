@@ -103,3 +103,14 @@ bool BoardBoat::IsInsideBoard(int iChecked, int jChecked)
 
 }
 
+bool BoardBoat::IsCaseOccupied(pair<int, int> pairOfCoordinates)
+{
+	if (m_boardBoat[pairOfCoordinates.first][pairOfCoordinates.second] == 'B') 
+	{
+		return true;
+	}
+	else 
+	{
+		return false;
+	}
+}
