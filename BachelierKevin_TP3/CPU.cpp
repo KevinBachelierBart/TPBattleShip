@@ -66,10 +66,35 @@ bool CPU::IsTouched(pair<int, int> pairOfCoordinates)
 {
 	if (m_instanceCPUBoardBoat.IsCaseOccupied(pairOfCoordinates))
 	{
-		cout << "La case est prise vieux tocard" << endl;
+		cout << endl;
+		cout << "          ." << endl;
+		cout << "         ..." << endl;
+		cout << "       .*****." << endl;
+		cout << "     .*********." << endl;
+		cout << "   .*************." << endl;
+		cout << "  ***" << "\033[31m" << "BOOOOM!****" << "\033[0m" << endl;
+		cout << "   '*************'" << endl;
+		cout << "     '*********'" << endl;
+		cout << "       '*****'" << endl;
+		cout << "         '...'" << endl;
+		cout << "           ." << endl;
+
+		Sleep(2000);
+		return true;
 	}
-	//Verifie la position
-	return false;
+	else 
+	{
+		cout << endl;
+		cout << "-------------------------\n";
+		cout << "          TIR RATE !\n";
+		cout << "-------------------------\n";
+		cout << "Precision : 0%\n";
+
+		Sleep(2000);
+		return false;
+	}
+
+	
 }
 
 

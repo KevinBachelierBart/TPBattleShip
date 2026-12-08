@@ -1,11 +1,5 @@
 #include <iostream>
 #include "Game.h"
-#include <windows.h> // for sleep
-
-
-using std::cout;
-using std::cin;
-using std::endl;
 
 void Game::Run()
 {
@@ -83,8 +77,8 @@ void Game:: Gameplay()
 	cout << "\033[36m"; cout << "****** Tu es actuellement dans Game:: Gameplay() ********"; cout << "\033[0m"; cout << "" << endl;
 	//----------------------------------------------------------------------------------------
 
-	//while (!m_GameOver) 
-	//{
+	while (!m_GameOver) 
+	{
 		if (m_playerTurn)
 		{
 			cout << "Joueur joue" << endl;
@@ -107,28 +101,28 @@ void Game:: Gameplay()
 				Sleep(50);
 				currentLetter++;
 			}
-#pragma endregion
+			Sleep(1000);
+			#pragma endregion
 
-			m_instanceCPU.IsTouched(attackTarget);
-
-			//Board attack refresh 
-			system("pause");
-
+			char myChar = '/';
+			m_instancePlayer.WriteShotInBoard(attackTarget, m_instanceCPU.IsTouched(attackTarget) ? myChar = 'X' : 'O');//Putain c'est beau
 		}
 		else
 		{
 			cout << "AI joue" << endl;
+			system("pause");
 		}
 		
 		m_playerTurn = !m_playerTurn;
 
 
-	//}
-	system("pause");
+	}
 
 }
 
 void Game::Endgame() 
 {
-
+	//----------------------------------------------------------------------------------------
+	cout << "\033[36m"; cout << "****** Tu es actuellement dans Game:: Endgame() ********"; cout << "\033[0m"; cout << "" << endl;
+	//----------------------------------------------------------------------------------------
 }

@@ -2,6 +2,11 @@
 #include "BoardBoat.h"
 #include "Player.h"
 #include "CPU.h"
+#include <windows.h> // for sleep
+
+using std::cout;
+using std::cin;
+using std::endl;
 
 class Game
 {

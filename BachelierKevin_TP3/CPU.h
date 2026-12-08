@@ -2,6 +2,9 @@
 #include <iostream>
 #include "BoardBoat.h"
 #include "BoardAttack.h"
+#include <windows.h> // for sleep
+
+
 using std::pair;
 using std::cout;
 using std::cin;

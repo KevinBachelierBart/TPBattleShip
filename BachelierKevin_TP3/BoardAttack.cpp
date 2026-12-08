@@ -26,6 +26,7 @@ void BoardAttack::Print()//Ce tableau se printera pas sans le Init
 		cout << " " << j << "  ";
 	}
 	cout << endl;
+	
 	for (int i = 0; i < m_boardAttack.size(); i++)
 	{
 		cout << (char)(i + 65) << " | ";
@@ -34,6 +35,23 @@ void BoardAttack::Print()//Ce tableau se printera pas sans le Init
 			cout << m_boardAttack[i][j] << " | ";
 
 		}
+		
+		if (i == 2)
+		{
+			cout << " X = Bateau touche";
+		}
+		if (i == 4) 
+		{
+			cout << " O = Tir dans l'eau";
+		}
+		
 		cout << endl << "  |---------------------------------------|" << endl;
 	}
 }
+
+void BoardAttack::SetCase(pair <int, int> Coordinates, char token)
+{
+	m_boardAttack[Coordinates.first][Coordinates.second] = token;
+}
+
+

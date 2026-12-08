@@ -1,10 +1,12 @@
 #pragma once
 #include "BoardBoat.h"
 #include "BoardAttack.h"
+#include <windows.h> // for sleep
 #include <string>
 
 using std::string;
 using std::pair;
+
 
 class Player
 {
@@ -13,6 +15,7 @@ public :
 	void PrintBoards();
 	void PlaceBoats();
 	pair<int, int> Attack();
+	void WriteShotInBoard(pair <int, int> Coordinates, char token);
 	// bool void HitAt(); Blesser Hurt
 
 

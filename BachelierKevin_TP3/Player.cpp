@@ -6,8 +6,6 @@ using std::cout;
 using std::cin;
 using std::endl;
 
-using std::pair;
-
 void Player::InitPlayerBoard() 
 {
 	m_instanceBoardBoat.Init();
@@ -166,5 +164,11 @@ bool Player::CheckShootValid(int Line, int Column)
 {
     return true;
 }
+
+void Player::WriteShotInBoard(pair <int, int> Coordinates, char token)
+{
+    m_instanceBoardAttack.SetCase(Coordinates, token);
+}
+
 
 
