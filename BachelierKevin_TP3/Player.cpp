@@ -85,9 +85,11 @@ void Player::PlaceBoats()
                 if (c == 'r')
                 {
                     cout << "Tu as presse R" << endl;
-                    cout << "Ton bateau B #" << boat + 1 << "mesure " << m_BoatsArray[boat] <<"blocs" << endl;
-                    system("pause");
+                    cout << "Ton bateau #" << boat + 1 << " mesure " << m_BoatsArray[boat] <<" blocs" << endl;
+                    
 
+                    Rotate(boat);
+                    system("pause");
                 }
 
 
@@ -98,9 +100,6 @@ void Player::PlaceBoats()
 
                 if (c == 'o')
                 {
-                    
-
-
                     //Bateau placed
                     m_boatPlaced = true;
                     m_instanceBoardBoat.WriteBoatLocation(m_boatI, m_boatJ, m_boatI, m_boatJ + m_BoatsArray[boat] - 1);
@@ -139,9 +138,38 @@ void Player::MoveBoatInsideBoard(int currentPlacingBoat, int dirI, int dirJ)
 
     system("cls");
 
-
-
+    m_instanceBoardBoat.PrintPlacedBoats();
     m_instanceBoardBoat.Print();
+}
+
+void Player::Rotate(int currentBoat)
+{
+    bool isCasesValid = m_instanceBoardBoat.IsValidCase(m_boatI + (m_BoatsArray[currentBoat] - 1), m_boatJ );
+    
+    if (isCasesValid) 
+    {
+        cout << "OUI les cases sont  valides" << endl;
+        cout << "Et les cases validees sont I=" << m_boatI + (m_BoatsArray[currentBoat] - 1) << " et J=" << m_boatJ <<endl;
+
+        //Supprime chaque case du bateau
+        for (int previousRotateCase = 0; previousRotateCase < m_BoatsArray[currentBoat]; previousRotateCase++)
+        {
+            m_instanceBoardBoat.SetCase(m_boatI, m_boatJ + previousRotateCase, '~');
+        }
+
+        //Ajoute un B vertical
+        for (int newCaseToAdd = 0; newCaseToAdd < m_BoatsArray[currentBoat]; newCaseToAdd++)
+        {
+            m_instanceBoardBoat.SetCase(m_boatI + newCaseToAdd, m_boatJ, 'B');
+        }
+
+        system("cls");
+        m_instanceBoardBoat.Print();
+    }
+    else 
+    {
+        cout << "Non les cases sont pas valides" << endl;
+    }
 }
 
 pair<int,int> Player::Attack()

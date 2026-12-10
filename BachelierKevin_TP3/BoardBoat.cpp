@@ -127,7 +127,6 @@ void BoardBoat::WriteBoatLocation(int iStart, int jStart, int iEnd, int jEnd)//V
 
 }
 
-
 bool BoardBoat::IsValidCase(int iChecked, int jChecked)
 {
 	if(!IsInsideBoard(iChecked, jChecked))

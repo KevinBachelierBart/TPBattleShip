@@ -27,7 +27,7 @@ private :
 	//Fonctions
 	void MoveBoatInsideBoard(int currentPlacingBoat, int dirI, int dirJ);
 	bool CheckShootValid(int Line, int Column);
-
+	void Rotate(int currentBoat);
 
 
 	//Instances

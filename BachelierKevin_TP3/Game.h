@@ -31,6 +31,11 @@ private :
 
 };
 
+/*
+-----------|BUG|---------------
+- Press O when isMerging
+*/
+
 
 //LAVERGNE TIPS :
 /*
