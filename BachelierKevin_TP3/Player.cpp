@@ -49,7 +49,9 @@ void Player::PlaceBoats()
             int projectedI = m_boatI;
             int projectedJ = m_boatJ;
 
-            if (_kbhit()) // _kbhit() = detect si y'a unw touche appuyee sur le clavier
+
+
+            if (_kbhit()) // _kbhit() = detecte s'il y a une touche appuyee sur le clavier
             {
                 char c = _getch();
 
@@ -73,6 +75,10 @@ void Player::PlaceBoats()
                 {
                     projectedJ += m_BoatsArray[boat];
                     dirJ = 1;
+
+                    LogicBoatOverBoat(boat, projectedI, projectedJ);
+                    
+                    system("pause");
                 }
                 
                 if (c == 'r')
@@ -90,6 +96,11 @@ void Player::PlaceBoats()
 
                 if (c == 'o')
                 {
+                    if (m_instanceBoardBoat.m_isMergingOverBoat) 
+                    {
+                        system("cls");
+
+                    }
                     //Bateau placed
                     m_boatPlaced = true;
                     m_instanceBoardBoat.SaveBoatLocation(m_boatI, m_boatJ, m_boatI, m_boatJ);
@@ -194,6 +205,34 @@ bool Player::IsTouched(pair<int, int> pairOfCoordinates)
 void Player::WriteShotInBoardBoat(pair <int, int> Coordinates, char token)
 {
     m_instanceBoardBoat.SetCase(Coordinates.first,Coordinates.second, token);
+}
+
+void Player::LogicBoatOverBoat(int currentBoat, int projectedI, int projectedJ)
+{
+    pair<int, int> pairToCheck = {m_boatI, m_boatJ};
+    pairToCheck.first += projectedI;
+    pairToCheck.second += projectedJ;
+    
+    //Check si la case de destination est libre
+    if(m_instanceBoardBoat.IsValidCase(pairToCheck.first, pairToCheck.second)) 
+    {
+        //Ensuite est-ce que la case est pleine ?
+        if (m_instanceBoardBoat.IsCaseOccupied(pairToCheck))
+        {
+            m_instanceBoardBoat.m_isMergingOverBoat = true;
+
+            //Enregiste la position du B que tu vas ecraser
+            m_listPairMerging.push_back({ pairToCheck.first, pairToCheck.second });
+            cout << m_listPairMerging.back().first;cout << "|" << m_listPairMerging.back().second << endl;
+        }
+
+    }
+
+    
+    
+
+    //Nettoye la liste au complet
+    //m_listPairMerging.clear();
 }
 
 

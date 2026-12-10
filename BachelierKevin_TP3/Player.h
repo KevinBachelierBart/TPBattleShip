@@ -3,10 +3,11 @@
 #include "BoardAttack.h"
 #include <windows.h> // for sleep
 #include <string>
+#include <list>
 
 using std::string;
+using std::list;
 using std::pair;
-
 
 class Player
 {
@@ -25,7 +26,7 @@ private :
 	//Fonctions
 	void MoveBoatInsideBoard(int currentPlacingBoat, int dirI, int dirJ);
 	bool CheckShootValid(int Line, int Column);
-	
+	void LogicBoatOverBoat(int currentBoat, int projectedI, int projectedJ);
 
 	//Instances
 	BoardBoat m_instanceBoardBoat;
@@ -36,9 +37,13 @@ private :
 	int m_boatI = 0;//Position i
 	int m_boatJ = 0;//position j
 	string m_coordinateAttack;
+	
 
 	//MyBoats
 	// currentPlacing boat{0,1,2,3,4}
 	int m_BoatsArray[5] = {5,4,3,3,2};
+
+	//List
+	list<pair <int, int> > m_list;
 };
 

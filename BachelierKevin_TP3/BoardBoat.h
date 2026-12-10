@@ -16,6 +16,8 @@ public :
 	bool IsValidCase(int iChecked, int jChecked);
 	bool IsCaseOccupied(pair<int, int> pairOfCoordinates);
 
+	//Variables
+	bool m_isMergingOverBoat = false;
 
 private:
 	bool IsInsideBoard(int iChecked, int jChecked);

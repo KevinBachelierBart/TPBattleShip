@@ -22,6 +22,12 @@ void BoardBoat::Init() //Creation d un tableau de 2 vectors
 void BoardBoat::Print()//Ce tableau se printera pas sans le Init 
 {
 	cout << "====================BOATS BOARD======================" << endl << "   ";
+	if (m_isMergingOverBoat) 
+	{
+		cout << "\033[1;31m"
+			<< "!!!!!!!!!!!!!TU NE PEUX PAS PLACER UN BATEAU PAR-DESSUS UN BATEAU!!!!!!!!!!!!!"
+			<< "\033[0m" << endl;
+	}
 	for (int j = 0; j < m_boardBoat.size(); j++)
 	{
 		cout << " " << j << "  ";
@@ -51,6 +57,19 @@ void BoardBoat::Print()//Ce tableau se printera pas sans le Init
 
 
 		}
+
+		if (i == 2)
+		{
+			cout << "\033[1;94m" << "~" << "\033[0m" << " = Case libre";
+		}
+		if (i == 3)
+		{
+			cout << "Presse o pour valider la position";
+		}
+		if (i == 4)
+		{
+			cout << "B = Bateau";
+		}
 		cout << endl << "  |---------------------------------------|" << endl;
 	}
 }
@@ -60,7 +79,8 @@ void BoardBoat::SetCase(int i, int j, char token)//Depose un token dans le table
 	m_boardBoat[i][j] = token;
 }
 
-void BoardBoat::SaveBoatLocation(int iStart, int jStart, int iEnd, int jEnd)
+void BoardBoat::SaveBoatLocation(int iStart, int jStart, int iEnd, int jEnd)//Va placer le bateau 
+																			//selectionne dans le board
 {
 	if(iStart == iEnd)//Boat is horizontal
 	{
