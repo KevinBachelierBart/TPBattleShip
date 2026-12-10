@@ -77,20 +77,58 @@ void BoardBoat::Print()//Ce tableau se printera pas sans le Init
 
 
 		}
-
+		if (i == 1)
+		{
+			cout << "--------------LEGENDE------------|";
+		}
 		if (i == 2)
 		{
 			cout << "\033[1;94m" << "~" << "\033[0m" << " = Case libre";
 		}
 		if (i == 3)
 		{
-			cout << "Presse o pour valider la position";
+			cout << "\033[38;5;208m"<< "B" << "\033[0m" << " = Bateau";
 		}
 		if (i == 4)
 		{
-			cout << "B = Bateau";
+			cout << "------------CONSIGNES------------|";
 		}
+		if (i == 5)
+		{
+			cout << "WASD pour deplacer le bateau";
+		}
+		if (i == 6)
+		{
+			cout << "Presse o pour valider la position";
+		}
+		if (i == 7)
+		{
+			cout << "---------------------------------|";
+		}
+		if (true) 
+		{
+			if (i == 8)
+			{
+				cout << "\033[31m";
+				cout << "--!!DANGER!!---TU NE PEUX PAS PLACER-----!!DANGER!!------|";
+				cout << "\033[0m";
+			}
+			if (i == 9)
+			{
+				cout << "\033[31m";
+				cout << "-----------UN BATEAU PAR-DESSUS UN AUTRE BATEAU----------|";
+				cout << "\033[0m";
+
+			}
+			
+		}
+		
+		
+		
 		cout << endl << "  |---------------------------------------|" << endl;
+		if (i == 2)
+		{
+		}
 	}
 
 	

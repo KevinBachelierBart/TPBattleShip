@@ -39,6 +39,7 @@ private :
 	int m_boatI = 0;//Position i
 	int m_boatJ = 0;//position j
 	string m_coordinateAttack;
+	bool m_isBoatVertical = false;
 	
 
 	//MyBoats

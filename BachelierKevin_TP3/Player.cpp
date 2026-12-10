@@ -26,20 +26,17 @@ void Player::PlaceBoats()
 	//----------------------------------------------------------------------------------------
     m_instanceBoardBoat.Print();
 
+
     for (int boat = 0; boat < 5; boat++)//Boucle permettant le decompte des bateaux 
     {
         //Creer un bateau de x taille sur le board a (0;0)
         for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++) 
         {
+            
             m_instanceBoardBoat.SetCase(0, sizeBoat, 'B');
         }
         system("cls");
         m_instanceBoardBoat.Print();
-
-        cout << "Deplace ton bateau B #" << boat+1 
-        << " avec WASD puis presse 'o' lorsque tu as fini" << endl;
-        cout << "~ = Case libre" << endl;
-        cout << "B = Bateau" << endl;
 
         m_boatPlaced = false;
         while (!m_boatPlaced)
@@ -48,55 +45,48 @@ void Player::PlaceBoats()
             int dirJ = 0;
             int projectedI = m_boatI;
             int projectedJ = m_boatJ;
+            m_isBoatVertical = false;
 
             if (_kbhit()) // _kbhit() = detecte s'il y a une touche appuyee sur le clavier
             {
                 char c = _getch();
 
-
                 if (c == 'w')
                 {
                     projectedI--;
                     dirI = -1;
-
-                  
                 }
                 if (c == 'a')
                 {
                     projectedJ--;
                     dirJ = -1;
-
-               
                 }
                 if (c == 's')
                 {
                     projectedI++;
                     dirI = 1;
-
-               
                 }
                 if (c == 'd')
                 {
                     projectedJ += m_BoatsArray[boat];
                     dirJ = 1;
-
                 }
                 
                 if (c == 'r')
                 {
                     cout << "Tu as presse R" << endl;
-                    cout << "Ton bateau #" << boat + 1 << " mesure " << m_BoatsArray[boat] <<" blocs" << endl;
-                    
+                    cout << "Ton bateau #" << boat + 1 << " mesure " << m_BoatsArray[boat] << " blocs" << endl;
+
 
                     Rotate(boat);
                     system("pause");
                 }
-
-
+                
                 if (m_instanceBoardBoat.IsValidCase(projectedI, projectedJ))
                 {
                     MoveBoatInsideBoard(boat, dirI, dirJ);
                 }
+                
 
                 if (c == 'o')
                 {
@@ -157,12 +147,13 @@ void Player::Rotate(int currentBoat)
             m_instanceBoardBoat.SetCase(m_boatI, m_boatJ + previousRotateCase, '~');
         }
 
+
         //Ajoute un B vertical
         for (int newCaseToAdd = 0; newCaseToAdd < m_BoatsArray[currentBoat]; newCaseToAdd++)
         {
             m_instanceBoardBoat.SetCase(m_boatI + newCaseToAdd, m_boatJ, 'B');
         }
-
+        m_isBoatVertical = true;
         system("cls");
         m_instanceBoardBoat.Print();
     }
