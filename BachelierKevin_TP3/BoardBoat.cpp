@@ -105,7 +105,7 @@ void BoardBoat::Print()//Ce tableau se printera pas sans le Init
 		{
 			cout << "---------------------------------|";
 		}
-		if (true) 
+		if (false) 
 		{
 			if (i == 8)
 			{
