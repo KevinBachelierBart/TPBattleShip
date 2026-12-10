@@ -1,18 +1,21 @@
 #pragma once
 #include <vector>
+#include <list>
 
 using std::pair;
 using std::vector;
+using std::list;
 
 class BoardBoat
 {
 public :
 	void Init();
+
+	void PrintPlacedBoats();
 	void Print();
-	//2eme print pour coordonnes bateau car la logique
-	//du superposage va etre un souci
+
 	void SetCase(int i, int j, char token);
-	void SaveBoatLocation(int i1, int j1, int i2, int j2);
+	void WriteBoatLocation(int i1, int j1, int i2, int j2);
 	bool IsValidCase(int iChecked, int jChecked);
 	bool IsCaseOccupied(pair<int, int> pairOfCoordinates);
 
@@ -25,8 +28,8 @@ private:
 
 	//Tableau
 	vector<vector<char>> m_boardBoat;
-
-
+	//List des bateaux saved
+	list<vector<pair<int, int>>> m_listBoatsSaved;
 	
 };
 

@@ -5,6 +5,8 @@
 #include <string>
 #include <list>
 
+
+
 using std::string;
 using std::list;
 using std::pair;
@@ -19,14 +21,14 @@ public :
 	void WriteShotInBoardAttack(pair <int, int> Coordinates, char token);
 	void WriteShotInBoardBoat(pair <int, int> Coordinates, char token);
 	bool IsTouched(pair<int, int> pairOfCoordinates);
-	// bool void HitAt(); Blesser Hurt
 
 
 private :
 	//Fonctions
 	void MoveBoatInsideBoard(int currentPlacingBoat, int dirI, int dirJ);
 	bool CheckShootValid(int Line, int Column);
-	void LogicBoatOverBoat(int currentBoat, int projectedI, int projectedJ);
+
+
 
 	//Instances
 	BoardBoat m_instanceBoardBoat;
@@ -44,6 +46,8 @@ private :
 	int m_BoatsArray[5] = {5,4,3,3,2};
 
 	//List
-	list<pair <int, int> > m_list;
+	list<pair <int, int> > m_listPairMerging;
+	
+	
 };
 

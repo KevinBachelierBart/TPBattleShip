@@ -17,7 +17,8 @@ void CPU::PlaceCPUBoats()
 		bool isValidCases = true;
 		for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++) 
 		{
-			isValidCases = m_instanceCPUBoardBoat.IsValidCase(randomPair.first, randomPair.second + sizeBoat) && 
+			//MAX Vertical here to add
+			isValidCases = m_instanceCPUBoardBoat.IsValidCase(randomPair.first, randomPair.second + sizeBoat) &&
 						  !m_instanceCPUBoardBoat.IsCaseOccupied(pair<int, int>(randomPair.first, randomPair.second + sizeBoat));
 			if (!isValidCases)
 				break;
@@ -27,7 +28,7 @@ void CPU::PlaceCPUBoats()
 		if (isValidCases)
 		{
 			// place le bateau actuel
-			m_instanceCPUBoardBoat.SaveBoatLocation(randomPair.first, randomPair.second, randomPair.first, randomPair.second + m_BoatsArray[boat] - 1);
+			m_instanceCPUBoardBoat.WriteBoatLocation(randomPair.first, randomPair.second, randomPair.first, randomPair.second + m_BoatsArray[boat] - 1);
 			boat++;
 		}
 
@@ -79,13 +80,9 @@ pair<int, int> CPU::RandomizeCase()
 	return pair<int, int>(randomLine, randomColumn);
 }
 
-bool CPU::RandomizeDirection() 
+bool CPU::IsVertical() 
 {
-	int direction = rand() % 2;
-	bool isHorizontal;
-	direction == 0 ? isHorizontal = true : isHorizontal = false;
-
-	return isHorizontal;
+	return rand() % 2; // 0 ou 1 0 = false , 1 = true;
 }
 
 bool CPU::IsTouched(pair<int, int> pairOfCoordinates)
@@ -130,6 +127,8 @@ pair<int,int> CPU::AttackPlayer()
 	return coordinates;
 }
 
+
+//Cleanup
 void CPU::UpdateAttackBoard(pair<int, int>, bool playerIsTouched) 
 {
 

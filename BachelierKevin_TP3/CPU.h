@@ -24,7 +24,7 @@ public:
 
 private :
 	pair<int, int> RandomizeCase();
-	bool RandomizeDirection();
+	bool IsVertical();
 
 	//Instances
 	BoardBoat m_instanceCPUBoardBoat;

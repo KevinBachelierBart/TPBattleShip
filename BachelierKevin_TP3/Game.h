@@ -32,7 +32,7 @@ private :
 };
 
 
-//MAX TIPS :
+//LAVERGNE TIPS :
 /*
 
 vector<vector<pair<int, int>> boatPositions;
@@ -42,4 +42,7 @@ vector<vector<pair<int, int>> boatPositions;
  boatPositions[0].push_back(pair<int, int>(5, 5));
  [ [ (5. 5), (5, 4), (5, 3) ] ]
 
+
+ //MEMO Nettoye la liste au complet
+	//m_list.clear();
 */

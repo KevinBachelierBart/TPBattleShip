@@ -111,7 +111,6 @@ void Game:: Gameplay()
 		{
 			pair<int, int> CPUAttackCoordinates = m_instanceCPU.AttackPlayer();
 			
-			//MAX comment faire pour garder les coordonnes du CPU et de savoir s il a touche ?
 			bool isTouched = m_instancePlayer.IsTouched(CPUAttackCoordinates);
 
 			m_instanceCPU.UpdateAttackBoard(CPUAttackCoordinates, isTouched);
