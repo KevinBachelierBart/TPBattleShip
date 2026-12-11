@@ -32,20 +32,20 @@ void Player::PlaceBoats()
         //Creer un bateau de x taille sur le board a (0;0)
         for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++) 
         {
-            
             m_instanceBoardBoat.SetCase(0, sizeBoat, 'B');
         }
         system("cls");
         m_instanceBoardBoat.Print();
 
         m_boatPlaced = false;
+        m_isBoatVertical = false;
         while (!m_boatPlaced)
         {
             int dirI = 0;
             int dirJ = 0;
             int projectedI = m_boatI;
             int projectedJ = m_boatJ;
-            m_isBoatVertical = false;
+
 
             if (_kbhit()) // _kbhit() = detecte s'il y a une touche appuyee sur le clavier
             {
@@ -79,6 +79,13 @@ void Player::PlaceBoats()
 
 
                     Rotate(boat);
+                    if(m_instanceBoardBoat.m_UX_CantRotate)
+                    {
+                        system("cls");
+                        m_instanceBoardBoat.Print();
+                        cout << "OOOOOOOOOOOOOOOO";
+                        system("pause");
+                    }
                     system("pause");
                 }
                 
@@ -111,19 +118,33 @@ void Player::PlaceBoats()
 
 void Player::MoveBoatInsideBoard(int currentPlacingBoat, int dirI, int dirJ)
 {
-    for (int sizeBoat = 0; sizeBoat < m_BoatsArray[currentPlacingBoat]; sizeBoat++)
+    // Degage l'ancienne position
+    for (int i = 0; i < m_BoatsArray[currentPlacingBoat]; i++)
     {
-        m_instanceBoardBoat.SetCase(m_boatI, m_boatJ + sizeBoat, '~');
-        //On met une vague sur chaque case du bateau
+        if (m_isBoatVertical) 
+        {
+            m_instanceBoardBoat.SetCase(m_boatI + i, m_boatJ, '~');
+        }  
+        else
+        {
+            m_instanceBoardBoat.SetCase(m_boatI, m_boatJ + i, '~');
+        } 
     }
 
     m_boatI += dirI;
     m_boatJ += dirJ;
 
+    //Refais le bateau    
     for (int sizeBoat = 0; sizeBoat < m_BoatsArray[currentPlacingBoat]; sizeBoat++)
     {
-        m_instanceBoardBoat.SetCase(m_boatI, m_boatJ + sizeBoat, 'B');
-        //On met un B sur chaque case du bateau
+        if (m_isBoatVertical)
+        {
+            m_instanceBoardBoat.SetCase(m_boatI + sizeBoat, m_boatJ, 'B');
+        }
+        else
+        {
+            m_instanceBoardBoat.SetCase(m_boatI, m_boatJ + sizeBoat, 'B');
+        }
     }
 
     system("cls");
@@ -134,35 +155,63 @@ void Player::MoveBoatInsideBoard(int currentPlacingBoat, int dirI, int dirJ)
 
 void Player::Rotate(int currentBoat)
 {
-    bool isCasesValid = m_instanceBoardBoat.IsValidCase(m_boatI + (m_BoatsArray[currentBoat] - 1), m_boatJ );
-    
-    if (isCasesValid) 
+    // Si le bateau est horizontal, on le met vertical
+    if (!m_isBoatVertical)
     {
-        cout << "OUI les cases sont  valides" << endl;
-        cout << "Et les cases validees sont I=" << m_boatI + (m_BoatsArray[currentBoat] - 1) << " et J=" << m_boatJ <<endl;
+        bool isCasesValid = m_instanceBoardBoat.IsValidCase(m_boatI + (m_BoatsArray[currentBoat] - 1), m_boatJ );
 
-        //Supprime chaque case du bateau
+        if (!isCasesValid) 
+        {
+            cout << "IMPOSSIBLE DE PASSER VERTICAL" << endl;
+            m_instanceBoardBoat.m_UX_CantRotate = true;
+            return;//Quitte la fonction puisque tu peux rien faire
+        }
+
+        //Supprime chaque case du bateau horizontal
         for (int previousRotateCase = 0; previousRotateCase < m_BoatsArray[currentBoat]; previousRotateCase++)
         {
             m_instanceBoardBoat.SetCase(m_boatI, m_boatJ + previousRotateCase, '~');
         }
 
-
-        //Ajoute un B vertical
+        //Ajoute un B vertical a chaque case de la longueur de ton bateau
         for (int newCaseToAdd = 0; newCaseToAdd < m_BoatsArray[currentBoat]; newCaseToAdd++)
         {
             m_instanceBoardBoat.SetCase(m_boatI + newCaseToAdd, m_boatJ, 'B');
         }
+        
         m_isBoatVertical = true;
-        system("cls");
-        m_instanceBoardBoat.Print();
+        
     }
     else 
     {
-        cout << "Non les cases sont pas valides" << endl;
+        bool isCasesValid = m_instanceBoardBoat.IsValidCase(m_boatI, m_boatJ + (m_BoatsArray[currentBoat] - 1));
+
+        if (!isCasesValid)
+        {
+            cout << "IMPOSSIBLE DE PASSER HORIZONTAL" << endl;
+            return;//Quitte la fonction puisque tu peux rien faire
+        }
+
+        //Supprime chaque case du bateau vertical
+        for (int previousRotateCase = 0; previousRotateCase < m_BoatsArray[currentBoat]; previousRotateCase++)
+        {
+            m_instanceBoardBoat.SetCase(m_boatI + previousRotateCase, m_boatJ, '~');
+        }
+
+        //Ajoute un B Horizontal a chaque case de la longueur de ton bateau
+        for (int newCaseToAdd = 0; newCaseToAdd < m_BoatsArray[currentBoat]; newCaseToAdd++)
+        {
+            m_instanceBoardBoat.SetCase(m_boatI, m_boatJ + newCaseToAdd, 'B');
+        }
+
+        m_isBoatVertical = false;
     }
+
+    system("cls");
+    m_instanceBoardBoat.Print();
 }
 
+#pragma region SHOOT BEHAVIOR
 pair<int,int> Player::Attack()
 {
     //----------------------------------------------------------------------------------------
@@ -229,4 +278,4 @@ void Player::WriteShotInBoardBoat(pair <int, int> Coordinates, char token)
     m_instanceBoardBoat.SetCase(Coordinates.first,Coordinates.second, token);
 }
 
-
+#pragma endregion

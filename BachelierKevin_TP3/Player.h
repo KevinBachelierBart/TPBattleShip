@@ -5,8 +5,6 @@
 #include <string>
 #include <list>
 
-
-
 using std::string;
 using std::list;
 using std::pair;
@@ -21,6 +19,7 @@ public :
 	void WriteShotInBoardAttack(pair <int, int> Coordinates, char token);
 	void WriteShotInBoardBoat(pair <int, int> Coordinates, char token);
 	bool IsTouched(pair<int, int> pairOfCoordinates);
+
 
 
 private :
@@ -48,6 +47,9 @@ private :
 
 	//List
 	list<pair <int, int> > m_listPairMerging;
+
+
+	
 	
 	
 };

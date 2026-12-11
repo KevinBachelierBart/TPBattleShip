@@ -39,7 +39,6 @@ void BoardBoat::PrintPlacedBoats()
 
 void BoardBoat::Print()//Ce tableau se printera pas sans le Init 
 {
-
 	cout << "====================BOATS BOARD======================" << endl << "   ";
 	if (m_isMergingOverBoat) 
 	{
@@ -105,7 +104,27 @@ void BoardBoat::Print()//Ce tableau se printera pas sans le Init
 		{
 			cout << "---------------------------------|";
 		}
-		if (false) 
+		
+		if (true) 
+		{
+			if (m_UX_CantRotate) 
+			{
+				if (i == 8)
+				{
+					cout << "\033[31m";
+					cout << "--!!DANGER!!---TU NE PEUX PAS PIVOTER-----!!DANGER!!------|";
+					cout << "\033[0m";
+				}
+				if (i == 9)
+				{
+					cout << "\033[31m";
+					cout << "-----------PAS ASSEZ DE PLACE POUR CA----------|";
+					cout << "\033[0m";
+				}
+				m_UX_CantRotate = false;
+			}	
+		}
+		else
 		{
 			if (i == 8)
 			{
@@ -118,21 +137,10 @@ void BoardBoat::Print()//Ce tableau se printera pas sans le Init
 				cout << "\033[31m";
 				cout << "-----------UN BATEAU PAR-DESSUS UN AUTRE BATEAU----------|";
 				cout << "\033[0m";
-
 			}
-			
 		}
-		
-		
-		
 		cout << endl << "  |---------------------------------------|" << endl;
-		if (i == 2)
-		{
-		}
 	}
-
-	
-	
 }
 
 void BoardBoat::SetCase(int i, int j, char token)//Depose un token dans le tableau

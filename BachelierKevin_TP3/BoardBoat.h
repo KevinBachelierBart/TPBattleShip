@@ -22,6 +22,10 @@ public :
 	//Variables
 	bool m_isMergingOverBoat = false;
 
+
+	//Only For UX
+	bool m_UX_CantRotate = false;
+
 private:
 	bool IsInsideBoard(int iChecked, int jChecked);
 	
@@ -30,6 +34,8 @@ private:
 	vector<vector<char>> m_boardBoat;
 	//List des bateaux saved
 	list<vector<pair<int, int>>> m_listBoatsSaved;
+	
+
 	
 };
 
