@@ -105,7 +105,7 @@ void BoardBoat::Print()//Ce tableau se printera pas sans le Init
 			cout << "---------------------------------|";
 		}
 		
-		if (false) 
+		if (!m_isMergingOverBoat)
 		{
 			if (m_UX_CantRotate) 
 			{
@@ -138,6 +138,8 @@ void BoardBoat::Print()//Ce tableau se printera pas sans le Init
 				cout << "-----------UN BATEAU PAR-DESSUS UN AUTRE BATEAU----------|";
 				cout << "\033[0m";
 			}
+
+			m_isMergingOverBoat = false;
 		}
 		cout << endl << "  |---------------------------------------|" << endl;
 	}
@@ -205,6 +207,8 @@ bool BoardBoat::IsCaseOccupied(pair<int, int> pairOfCoordinates)
 }
 
 //LLM
+//Checking For placing boat
+//Bien que je pige un peu le auto, c est clairement pas mon code
 bool BoardBoat::IsBoatPositionAvailable(int iStart, int jStart, int iEnd, int jEnd)
 {
 	for (const auto& boat : m_listBoatsSaved)

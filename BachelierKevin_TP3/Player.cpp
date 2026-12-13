@@ -112,71 +112,101 @@ void Player::MoveBoats()
                 
                 if (c == 'o')
                 { 
-                    cout << "Ton bateau est " << (m_isBoatVertical ? "Vertical" : "Horizontal") << endl;
-                    
-                    bool CaseAreAllFree = true;
-                    if (!m_isBoatVertical)//Horizontal
-                    {
 
-                        cout << "Tu vas checker bateau Horizontal" << endl;
-                        for(int j =0; j< m_BoatsArray[boat]; j++)
-                        {
-                            cout << m_boatI << "|" << m_boatJ + j << endl;
-                            if (m_instanceBoardBoat.IsCaseOccupied({ m_boatI, m_boatJ + j }))
-                            {
-                                cout << "Tu as trouve que [" << m_boatI << ";" << m_boatJ + j <<"] est occupe" << endl;
-                                cout << "Donc placement pas possible"<< endl;
-                                CaseAreAllFree = false;
-                                break;
-                            }
-                        }
-                        
-                        //Toutes les cases sont libres
-                        if (CaseAreAllFree) 
-                        {
-                            cout << "Toutes les cases sont vides" << endl;
-                            system("pause");
-                            cout << "Voila tes coordonnes de placement [" << m_boatI << " " << m_boatJ << "|" << m_boatI << " " << m_boatJ + m_BoatsArray[boat] - 1  <<"]" << endl;
-                            system("pause");
-                            m_instanceBoardBoat.WriteBoatLocation(m_boatI, m_boatJ, m_boatI, m_boatJ + m_BoatsArray[boat] - 1);
-                        }
-
-
-                        
-                        
-                        
-                        pair <int, int> pairToCheck = { m_boatI, m_boatJ + m_BoatsArray[boat] - 1 };
-                        cout << "Pair : (" << pairToCheck.first << ", " << pairToCheck.second << ")" << endl;                        system("pause");
-                        
-                        bool zoneOccupiedToAddBoat = m_instanceBoardBoat.IsCaseOccupied({ m_boatI, m_boatI + m_BoatsArray[boat] - 1 });
-                        if (zoneOccupiedToAddBoat)
-                        {
-                            cout << "Tu peux pas  mettre un bateau par dessus un bateau";
-                            
-                        }
-                        else
-                        {
-                            cout << "Tu peux metre un bateau par dessus" << endl;
-                            cout << "Voila tes coordonnes" << m_boatI << " " << m_boatJ << "|" << m_boatI << " " << m_boatJ + m_BoatsArray[boat] - 1 << endl;
-                            system("pause");
-                            m_instanceBoardBoat.WriteBoatLocation(m_boatI, m_boatJ, m_boatI, m_boatJ + m_BoatsArray[boat] - 1);
-
-                        }
-                        system("pause");
-                    }
-                    //}
-                    //else 
+                    //cout << "Ton bateau est " << (m_isBoatVertical ? "Vertical" : "Horizontal") << endl;
+                    //
+                    //bool CaseAreAllFree = true;
+                    //if (!m_isBoatVertical)//Horizontal
                     //{
+
+                    //    cout << "Tu vas checker bateau Horizontal" << endl;
+                    //    for(int j =0; j< m_BoatsArray[boat]; j++)
+                    //    {
+                    //        cout << m_boatI << "|" << m_boatJ + j << endl;
+                    //        if (m_instanceBoardBoat.IsCaseOccupied({ m_boatI, m_boatJ + j }))
+                    //        {
+                    //            cout << "Tu as trouve que [" << m_boatI << ";" << m_boatJ + j <<"] est occupe" << endl;
+                    //            cout << "Donc placement pas possible"<< endl;
+                    //            CaseAreAllFree = false;
+                    //            break;
+                    //        }
+                    //    }
+                    //    
+                    //    //Toutes les cases sont libres
+                    //    if (CaseAreAllFree) 
+                    //    {
+                    //        cout << "Toutes les cases sont vides" << endl;
+                    //        system("pause");
+                    //        cout << "Voila tes coordonnes de placement [" << m_boatI << " " << m_boatJ << "|" << m_boatI << " " << m_boatJ + m_BoatsArray[boat] - 1  <<"]" << endl;
+                    //        system("pause");
+                    //        m_instanceBoardBoat.WriteBoatLocation(m_boatI, m_boatJ, m_boatI, m_boatJ + m_BoatsArray[boat] - 1);
+                    //    }
+
+
+                    //    
+                    //    
+                    //    
+                    //    pair <int, int> pairToCheck = { m_boatI, m_boatJ + m_BoatsArray[boat] - 1 };
+                    //    cout << "Pair : (" << pairToCheck.first << ", " << pairToCheck.second << ")" << endl;                        system("pause");
+                    //    
+                    //    bool zoneOccupiedToAddBoat = m_instanceBoardBoat.IsCaseOccupied({ m_boatI, m_boatI + m_BoatsArray[boat] - 1 });
+                    //    if (zoneOccupiedToAddBoat)
+                    //    {
+                    //        cout << "Tu peux pas  mettre un bateau par dessus un bateau";
+                    //        
+                    //    }
+                    //    else
+                    //    {
+                    //        cout << "Tu peux metre un bateau par dessus" << endl;
+                    //        cout << "Voila tes coordonnes" << m_boatI << " " << m_boatJ << "|" << m_boatI << " " << m_boatJ + m_BoatsArray[boat] - 1 << endl;
+                    //        system("pause");
+                    //        m_instanceBoardBoat.WriteBoatLocation(m_boatI, m_boatJ, m_boatI, m_boatJ + m_BoatsArray[boat] - 1);
+
+                    //    }
+                    //    system("pause");
+                    //}
+                    ////}
+                    ////else 
+                    ////{
                     //    cout << "Tu peux pas  mettre un bateau vertical par dessus un bateau";
                     //    system("pause");
                     //    //m_instanceBoardBoat.WriteBoatLocation(m_boatI, m_boatJ, m_boatI + m_BoatsArray[boat] - 1, m_boatJ);
                     //}
                     //
                     //Bateau placed
-                    m_boatPlaced = true;
+                    
+                    //Ca me soule ca marche mais je l ai pas fait entierement tout seul.
+                    //J avais des bugs et le LLM a fixe les soucis 
+                    int iEnd = m_boatI;
+                    int jEnd = m_boatJ;
 
-                    m_boatI = 0;
-                    m_boatJ = 0;
+                    if (m_isBoatVertical)
+                    {
+                        iEnd += m_BoatsArray[boat] - 1;
+                    }
+                    else
+                    {
+                        jEnd += m_BoatsArray[boat] - 1;
+                    }
+
+                    if (m_instanceBoardBoat.IsBoatPositionAvailable(m_boatI, m_boatJ, iEnd, jEnd))
+                    {
+                        cout << "Placement valide !" << endl;
+
+                        m_instanceBoardBoat.WriteBoatLocation(m_boatI, m_boatJ, iEnd, jEnd);
+
+                        m_boatPlaced = true;
+
+                        m_boatI = 0;
+                        m_boatJ = 0;
+                    }
+                    else
+                    {
+                        cout << "Impossible ! Un bateau occupe deja cette position." << endl;
+                        m_instanceBoardBoat.m_isMergingOverBoat = true;
+                        system("cls");
+                        m_instanceBoardBoat.Print();
+                    }
 
                 }
             }

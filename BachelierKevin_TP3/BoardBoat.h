@@ -26,6 +26,9 @@ public :
 	//Only For UX
 	bool m_UX_CantRotate = false;
 
+	//LLM
+	bool IsBoatPositionAvailable(int iStart, int jStart, int iEnd, int jEnd);
+
 private:
 	bool IsInsideBoard(int iChecked, int jChecked);
 	
