@@ -18,7 +18,7 @@ void Player::PrintBoards()
 	m_instanceBoardBoat.Print();
 }
 
-void Player::PlaceBoats() 
+void Player::MoveBoats() 
 {
     system("cls");
 	//----------------------------------------------------------------------------------------
@@ -39,6 +39,7 @@ void Player::PlaceBoats()
 
         m_boatPlaced = false;
         m_isBoatVertical = false;
+
         while (!m_boatPlaced)
         {
             int dirI = 0;
@@ -63,13 +64,29 @@ void Player::PlaceBoats()
                 }
                 if (c == 's')
                 {
-                    projectedI++;
-                    dirI = 1;
+                    if (!m_isBoatVertical)
+                    {
+                        projectedI++;
+                        dirI = 1;
+                    }
+                    else
+                    {
+                        projectedI += m_BoatsArray[boat];
+                        dirI = 1;
+                    }
                 }
                 if (c == 'd')
                 {
-                    projectedJ += m_BoatsArray[boat];
-                    dirJ = 1;
+                    if (!m_isBoatVertical) 
+                    {
+                        projectedJ += m_BoatsArray[boat];
+                        dirJ = 1;
+                    }
+                    else 
+                    {
+                        projectedJ++;
+                        dirJ = 1;
+                    }
                 }
                 
                 if (c == 'r')
@@ -86,7 +103,6 @@ void Player::PlaceBoats()
                         cout << "OOOOOOOOOOOOOOOO";
                         system("pause");
                     }
-                    system("pause");
                 }
                 
                 if (m_instanceBoardBoat.IsValidCase(projectedI, projectedJ))
@@ -94,12 +110,43 @@ void Player::PlaceBoats()
                     MoveBoatInsideBoard(boat, dirI, dirJ);
                 }
                 
-
                 if (c == 'o')
-                {
+                { 
+                    cout << "Ton bateau est " << (m_isBoatVertical ? "Vertical" : "Horizontal");
+                    
+                    if (!m_isBoatVertical)//Horizontal
+                    {
+                        cout << "Tu vas checker la pair to check";
+                        system("pause");
+                        pair <int, int> pairToCheck = { m_boatI, m_boatI + m_BoatsArray[boat] - 1 };
+                        
+                        bool zoneOccupiedToAddBoat = m_instanceBoardBoat.IsCaseOccupied({ m_boatI, m_boatI + m_BoatsArray[boat] - 1 });
+                        if (zoneOccupiedToAddBoat)
+                        {
+                            cout << "Tu peux pas  mettre un bateau par dessus un bateau";
+                            system("pause");
+                        }
+                        else
+                        {
+                            cout << "Tu peux metre un bateau par dessus" << endl;
+                            cout << "Voila tes coordonnes" << m_boatI << " " << m_boatJ << "|" << m_boatI << " " << m_boatJ + m_BoatsArray[boat] - 1 << endl;
+                            system("pause");
+                            m_instanceBoardBoat.WriteBoatLocation(m_boatI, m_boatJ, m_boatI, m_boatJ + m_BoatsArray[boat] - 1);
+
+                        }
+                        system("pause");
+                    }
+                    //}
+                    //else 
+                    //{
+                    //    cout << "Tu peux pas  mettre un bateau vertical par dessus un bateau";
+                    //    system("pause");
+                    //    //m_instanceBoardBoat.WriteBoatLocation(m_boatI, m_boatJ, m_boatI + m_BoatsArray[boat] - 1, m_boatJ);
+                    //}
+                    //
                     //Bateau placed
                     m_boatPlaced = true;
-                    m_instanceBoardBoat.WriteBoatLocation(m_boatI, m_boatJ, m_boatI, m_boatJ + m_BoatsArray[boat] - 1);
+
                     m_boatI = 0;
                     m_boatJ = 0;
 
@@ -134,7 +181,7 @@ void Player::MoveBoatInsideBoard(int currentPlacingBoat, int dirI, int dirJ)
     m_boatI += dirI;
     m_boatJ += dirJ;
 
-    //Refais le bateau    
+    //Refais le bateau selon son pivot   
     for (int sizeBoat = 0; sizeBoat < m_BoatsArray[currentPlacingBoat]; sizeBoat++)
     {
         if (m_isBoatVertical)
@@ -182,7 +229,7 @@ void Player::Rotate(int currentBoat)
         m_isBoatVertical = true;
         
     }
-    else 
+    else //Si tu es vertical en ce moment et que tu presses R 
     {
         bool isCasesValid = m_instanceBoardBoat.IsValidCase(m_boatI, m_boatJ + (m_BoatsArray[currentBoat] - 1));
 

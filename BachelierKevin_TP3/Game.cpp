@@ -42,7 +42,7 @@ void Game:: PreGameplay()
 	cout << "\033[36m"; cout << "****** Tu es actuellement dans Game:: PreGameplay() ********"; cout << "\033[0m"; cout << "" << endl;
 	//----------------------------------------------------------------------------------------
 
-	m_instancePlayer.PlaceBoats();
+	m_instancePlayer.MoveBoats();
 	m_instanceCPU.PlaceCPUBoats();
 	
 	//To delete

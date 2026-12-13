@@ -14,7 +14,7 @@ class Player
 public :
 	void InitPlayerBoard();
 	void PrintBoards();
-	void PlaceBoats();
+	void MoveBoats();
 	pair<int, int> Attack();
 	void WriteShotInBoardAttack(pair <int, int> Coordinates, char token);
 	void WriteShotInBoardBoat(pair <int, int> Coordinates, char token);
