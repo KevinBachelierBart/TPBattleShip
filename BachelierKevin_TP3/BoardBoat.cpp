@@ -203,3 +203,38 @@ bool BoardBoat::IsCaseOccupied(pair<int, int> pairOfCoordinates)
 {
 	return m_boardBoat[pairOfCoordinates.first][pairOfCoordinates.second] == 'B';
 }
+
+//LLM
+bool BoardBoat::IsBoatPositionAvailable(int iStart, int jStart, int iEnd, int jEnd)
+{
+	for (const auto& boat : m_listBoatsSaved)
+	{
+		for (const auto& coordinate : boat)
+		{
+			// Bateau horizontal
+			if (iStart == iEnd)
+			{
+				for (int j = jStart; j <= jEnd; j++)
+				{
+					if (coordinate.first == iStart && coordinate.second == j)
+					{
+						return false;
+					}
+				}
+			}
+			// Bateau vertical
+			else
+			{
+				for (int i = iStart; i <= iEnd; i++)
+				{
+					if (coordinate.first == i && coordinate.second == jStart)
+					{
+						return false;
+					}
+				}
+			}
+		}
+	}
+
+	return true;
+}

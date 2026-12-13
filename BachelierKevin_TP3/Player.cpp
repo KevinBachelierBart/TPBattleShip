@@ -112,19 +112,47 @@ void Player::MoveBoats()
                 
                 if (c == 'o')
                 { 
-                    cout << "Ton bateau est " << (m_isBoatVertical ? "Vertical" : "Horizontal");
+                    cout << "Ton bateau est " << (m_isBoatVertical ? "Vertical" : "Horizontal") << endl;
                     
+                    bool CaseAreAllFree = true;
                     if (!m_isBoatVertical)//Horizontal
                     {
-                        cout << "Tu vas checker la pair to check";
-                        system("pause");
-                        pair <int, int> pairToCheck = { m_boatI, m_boatI + m_BoatsArray[boat] - 1 };
+
+                        cout << "Tu vas checker bateau Horizontal" << endl;
+                        for(int j =0; j< m_BoatsArray[boat]; j++)
+                        {
+                            cout << m_boatI << "|" << m_boatJ + j << endl;
+                            if (m_instanceBoardBoat.IsCaseOccupied({ m_boatI, m_boatJ + j }))
+                            {
+                                cout << "Tu as trouve que [" << m_boatI << ";" << m_boatJ + j <<"] est occupe" << endl;
+                                cout << "Donc placement pas possible"<< endl;
+                                CaseAreAllFree = false;
+                                break;
+                            }
+                        }
+                        
+                        //Toutes les cases sont libres
+                        if (CaseAreAllFree) 
+                        {
+                            cout << "Toutes les cases sont vides" << endl;
+                            system("pause");
+                            cout << "Voila tes coordonnes de placement [" << m_boatI << " " << m_boatJ << "|" << m_boatI << " " << m_boatJ + m_BoatsArray[boat] - 1  <<"]" << endl;
+                            system("pause");
+                            m_instanceBoardBoat.WriteBoatLocation(m_boatI, m_boatJ, m_boatI, m_boatJ + m_BoatsArray[boat] - 1);
+                        }
+
+
+                        
+                        
+                        
+                        pair <int, int> pairToCheck = { m_boatI, m_boatJ + m_BoatsArray[boat] - 1 };
+                        cout << "Pair : (" << pairToCheck.first << ", " << pairToCheck.second << ")" << endl;                        system("pause");
                         
                         bool zoneOccupiedToAddBoat = m_instanceBoardBoat.IsCaseOccupied({ m_boatI, m_boatI + m_BoatsArray[boat] - 1 });
                         if (zoneOccupiedToAddBoat)
                         {
                             cout << "Tu peux pas  mettre un bateau par dessus un bateau";
-                            system("pause");
+                            
                         }
                         else
                         {
