@@ -124,7 +124,7 @@ void BoardBoat::Print()//Ce tableau se printera pas sans le Init
 				m_UX_CantRotate = false;
 			}	
 		}
-		else
+		else//Bizarrement je le vois pas
 		{
 			if (i == 8)
 			{

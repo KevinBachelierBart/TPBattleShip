@@ -31,32 +31,6 @@ void CPU::PlaceCPUBoats()
 			m_instanceCPUBoardBoat.WriteBoatLocation(randomPair.first, randomPair.second, randomPair.first, randomPair.second + m_BoatsArray[boat] - 1);
 			boat++;
 		}
-
-
-		/*RANDOMIZE
-		for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++)
-		{
-			
-
-			m_instanceCPUBoardBoat.SetCase(randomLine.first, sizeBoat, 'B');
-			cout << "tu es lu" << sizeBoat << endl;
-		}*/
-		//	system("pause");
-		//
-		//if (RandomizeDirection())//horizontal 
-		//{
-		//	
-		//}
-		//else //vertical
-		//{
-		//	
-
-		//	for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++)
-		//	{
-		//		pair<int, int> randomColumn = RandomizeCase();
-		//		m_instanceCPUBoardBoat.SetCase(sizeBoat, randomColumn.second, 'B');
-		//	}
-		//}
 		
 	}
 }
@@ -73,9 +47,6 @@ pair<int, int> CPU::RandomizeCase()
 {
 	int randomLine = rand() % 10;
 	int randomColumn = rand() % 10;
-
-	cout << "randomLine : " << randomLine << endl;
-	cout << "randomColumn : " << randomColumn << endl;
 
 	return pair<int, int>(randomLine, randomColumn);
 }
