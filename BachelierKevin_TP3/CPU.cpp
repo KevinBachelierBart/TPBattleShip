@@ -12,7 +12,8 @@ void CPU::PlaceCPUBoats()
 	{
 
 		pair<int, int> randomPair = RandomizeCase();
-		cout << "Bateau #" << boat << "tes coordonnes[" << randomPair.first << "; " << randomPair.second << "]" << endl;
+		//Debug
+		// cout << "Bateau #" << boat << "tes coordonnes[" << randomPair.first << "; " << randomPair.second << "]" << endl;
 
 		bool isValidCases = true;
 		for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++) 
@@ -73,7 +74,11 @@ bool CPU::IsTouched(pair<int, int> pairOfCoordinates)
 		cout << "         '...'" << endl;
 		cout << "           ." << endl;
 
-		Sleep(2000);
+		m_instanceCPUBoardAttack.SetCase(pairOfCoordinates, 'X');
+
+		Sleep(1000);
+
+
 		return true;
 	}
 	else 

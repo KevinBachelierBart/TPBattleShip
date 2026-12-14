@@ -6,6 +6,8 @@ void Game::Run()
 	//----------------------------------------------------------------------------------------
 	cout << "\033[36m"; cout << "****** Tu es actuellement dans Game:: Run() ********"; cout << "\033[0m"; cout << "" << endl;
 	//----------------------------------------------------------------------------------------
+	//m_instancePlayer.EnterDashboard();
+	//system("pause");
 
 	Init();//Cette fonction va initialiser joueurs
 
@@ -63,12 +65,6 @@ void Game::PlayerChoice()
 		m_charPlayerTurn == 'o' ? m_playerTurn = true : m_playerTurn = false;
 	} while (m_charPlayerTurn != 'o' && m_charPlayerTurn != 'n');
 
-#pragma region DEBUG
-	//---------------------------------DEBUG-----------------------------------------------
-	cout << "\033[34m" << "playerTurn = " << m_playerTurn << "\033[0m";
-	cout << "" << endl;
-	//---------------------------------DEBUG-----------------------------------------------
-#pragma endregion
 }
 
 void Game:: Gameplay()
@@ -81,39 +77,71 @@ void Game:: Gameplay()
 	{
 		if (m_playerTurn)
 		{
-			cout << "+--------------------------------------+" << endl;
-			cout << "|            A TOI DE JOUER            |" << endl;
-			cout << "+--------------------------------------+" << endl;
+			m_instancePlayer.EnterDashboard();
 
 			pair<int, int> attackTarget = m_instancePlayer.Attack();
 
-			#pragma region Effect Missile
-			string text = "Missile parti vers [" + std::to_string(attackTarget.first) + ";" + std::to_string(attackTarget.second) + "]";
-			cout << endl;
+			//Effect
+			m_instancePlayer.EffectSendingMissile(attackTarget);
 
-			int currentLetter = 1;
-			while (currentLetter <= text.size())
-			{
-				system("cls");
-				for (int i = 0; i < currentLetter; i++)
-				{
-					cout << text[i];
-				}
-				Sleep(50);
-				currentLetter++;
-			}
-			Sleep(1000);
-			#pragma endregion
-
+			//Ecris le tir dans board attack de player
 			m_instancePlayer.WriteShotInBoardAttack(attackTarget, m_instanceCPU.IsTouched(attackTarget) ? 'X' : 'O');//Putain c'est beau
 		}
 		else
 		{
+			//CPU choisit coordonnes
 			pair<int, int> CPUAttackCoordinates = m_instanceCPU.AttackPlayer();
 			
+			//Verif si touche
 			bool isTouched = m_instancePlayer.IsTouched(CPUAttackCoordinates);
+			
+			//Effect Missile
+			m_instancePlayer.EffectRecevingMissile();
+			
+			if (isTouched) 
+			{
+				string explosion[] =
+				{
+					"                    .",
+					"                   ...",
+					"                 . * .",
+					"              .  * * *  .",
+					"            *  *  BOOM  *  *",
+					"              * * * * *",
+					"           .  * * * * * *  .",
+					"         *  * * * * * * * *  *",
+					"       .  * * * * * * * * * *  .",
+					"          * * * * * * * * *",
+					"             * * * * *",
+					"                * * *",
+					"                   *"
+				};
 
+				for (int i = 0; i < 13; i++)
+				{
+					system("cls");
+
+					for (int j = 0; j <= i; j++)
+					{
+						cout << explosion[j] << endl;
+					}
+
+					Sleep(100);
+				}
+
+				Sleep(500);
+			}
+			else 
+			{
+				cout << "Pas touche" << endl;
+
+			}
+			system("pause");
+			//Met a jour son tableau
 			m_instanceCPU.UpdateAttackBoard(CPUAttackCoordinates, isTouched);
+
+			//Debug //Montre moi CPU tableau
+			m_instanceCPU.PrintCPUBoards();
 
 			system("pause");
 		}

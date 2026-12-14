@@ -6,6 +6,7 @@ using std::cout;
 using std::cin;
 using std::endl;
 
+#pragma region BoardLogic
 void Player::InitPlayerBoard() 
 {
 	m_instanceBoardBoat.Init();
@@ -91,9 +92,8 @@ void Player::MoveBoats()
                 
                 if (c == 'r')
                 {
-                    cout << "Tu as presse R" << endl;
-                    cout << "Ton bateau #" << boat + 1 << " mesure " << m_BoatsArray[boat] << " blocs" << endl;
-
+                    //cout << "Tu as presse R" << endl;
+                    //cout << "Ton bateau #" << boat + 1 << " mesure " << m_BoatsArray[boat] << " blocs" << endl;
 
                     Rotate(boat);
                     if(m_instanceBoardBoat.m_UX_CantRotate)
@@ -111,70 +111,7 @@ void Player::MoveBoats()
                 }
                 
                 if (c == 'o')
-                { 
-
-                    //cout << "Ton bateau est " << (m_isBoatVertical ? "Vertical" : "Horizontal") << endl;
-                    //
-                    //bool CaseAreAllFree = true;
-                    //if (!m_isBoatVertical)//Horizontal
-                    //{
-
-                    //    cout << "Tu vas checker bateau Horizontal" << endl;
-                    //    for(int j =0; j< m_BoatsArray[boat]; j++)
-                    //    {
-                    //        cout << m_boatI << "|" << m_boatJ + j << endl;
-                    //        if (m_instanceBoardBoat.IsCaseOccupied({ m_boatI, m_boatJ + j }))
-                    //        {
-                    //            cout << "Tu as trouve que [" << m_boatI << ";" << m_boatJ + j <<"] est occupe" << endl;
-                    //            cout << "Donc placement pas possible"<< endl;
-                    //            CaseAreAllFree = false;
-                    //            break;
-                    //        }
-                    //    }
-                    //    
-                    //    //Toutes les cases sont libres
-                    //    if (CaseAreAllFree) 
-                    //    {
-                    //        cout << "Toutes les cases sont vides" << endl;
-                    //        system("pause");
-                    //        cout << "Voila tes coordonnes de placement [" << m_boatI << " " << m_boatJ << "|" << m_boatI << " " << m_boatJ + m_BoatsArray[boat] - 1  <<"]" << endl;
-                    //        system("pause");
-                    //        m_instanceBoardBoat.WriteBoatLocation(m_boatI, m_boatJ, m_boatI, m_boatJ + m_BoatsArray[boat] - 1);
-                    //    }
-
-
-                    //    
-                    //    
-                    //    
-                    //    pair <int, int> pairToCheck = { m_boatI, m_boatJ + m_BoatsArray[boat] - 1 };
-                    //    cout << "Pair : (" << pairToCheck.first << ", " << pairToCheck.second << ")" << endl;                        system("pause");
-                    //    
-                    //    bool zoneOccupiedToAddBoat = m_instanceBoardBoat.IsCaseOccupied({ m_boatI, m_boatI + m_BoatsArray[boat] - 1 });
-                    //    if (zoneOccupiedToAddBoat)
-                    //    {
-                    //        cout << "Tu peux pas  mettre un bateau par dessus un bateau";
-                    //        
-                    //    }
-                    //    else
-                    //    {
-                    //        cout << "Tu peux metre un bateau par dessus" << endl;
-                    //        cout << "Voila tes coordonnes" << m_boatI << " " << m_boatJ << "|" << m_boatI << " " << m_boatJ + m_BoatsArray[boat] - 1 << endl;
-                    //        system("pause");
-                    //        m_instanceBoardBoat.WriteBoatLocation(m_boatI, m_boatJ, m_boatI, m_boatJ + m_BoatsArray[boat] - 1);
-
-                    //    }
-                    //    system("pause");
-                    //}
-                    ////}
-                    ////else 
-                    ////{
-                    //    cout << "Tu peux pas  mettre un bateau vertical par dessus un bateau";
-                    //    system("pause");
-                    //    //m_instanceBoardBoat.WriteBoatLocation(m_boatI, m_boatJ, m_boatI + m_BoatsArray[boat] - 1, m_boatJ);
-                    //}
-                    //
-                    //Bateau placed
-                    
+                {
                     //Ca me soule ca marche mais je l ai pas fait entierement tout seul.
                     //J avais des bugs et le LLM a fixe les soucis 
                     int iEnd = m_boatI;
@@ -316,6 +253,8 @@ void Player::Rotate(int currentBoat)
     m_instanceBoardBoat.Print();
 }
 
+#pragma endregion
+
 #pragma region SHOOT BEHAVIOR
 pair<int,int> Player::Attack()
 {
@@ -339,7 +278,7 @@ pair<int,int> Player::Attack()
         CoordinateLine = std::toupper(m_coordinateAttack[0]) - 'A';//Tranforme la minuscule si le cas en MAJ - string A et ca renvoie un int
         CoordinateColumn = m_coordinateAttack[1] - '0'; 
 
-    } while ((CoordinateLine < 0 || CoordinateLine >10) && (CoordinateColumn <0 || CoordinateColumn >10));
+    } while ((CoordinateLine < 0 || CoordinateLine >=10) || (CoordinateColumn <0 || CoordinateColumn >=10));
     
     return pair<int, int>(CoordinateLine, CoordinateColumn);
 
@@ -369,10 +308,7 @@ bool Player::IsTouched(pair<int, int> pairOfCoordinates)
         return true;
     }
     else 
-    {
-        cout << "Rate face de fion" << endl;
-        
-        WriteShotInBoardBoat(pairOfCoordinates, 'O');
+    {        WriteShotInBoardBoat(pairOfCoordinates, 'O');
         m_instanceBoardBoat.Print();
         return false;
     }
@@ -384,3 +320,119 @@ void Player::WriteShotInBoardBoat(pair <int, int> Coordinates, char token)
 }
 
 #pragma endregion
+
+#pragma region EFFECT
+void Player::EffectSendingMissile(pair<int, int> attackTarget)
+{
+    string text = "Missile parti vers [" + std::to_string(attackTarget.first) + ";" + std::to_string(attackTarget.second) + "]";
+    cout << endl;
+
+    int currentLetter = 1;
+    while (currentLetter <= text.size())
+    {
+        system("cls");
+        for (int i = 0; i < currentLetter; i++)
+        {
+            cout << text[i];
+        }
+        Sleep(25);
+        currentLetter++;
+    }
+    Sleep(1000);
+}
+
+void  Player::EffectRecevingMissile() 
+{
+    for (int i = 0;i < 10; i++) 
+    {
+
+        cout << "|" << endl;
+        Sleep(250);
+        if (i == 9) 
+        {
+
+            cout << "V" << endl;
+        }
+        
+    }
+}
+#pragma endregion
+
+#pragma region Dashboard
+void Player::EnterDashboard()
+{
+    if (m_enableDashBoard) 
+    {
+        system("cls");
+        // Couleurs
+#define VERT "\033[38;5;46m"
+#define ORANGE "\033[38;5;208m"
+#define RED "\033[31m"
+#define RESET "\033[0m"
+
+        cout << VERT;
+        cout << "\033[1m";
+
+        cout << " +------------------------------------------------+\n";
+        cout << " | BATTLESHIP                        TERMINAL v4.8|\n";
+        cout << " |================================================|\n";
+        cout << " |SYSTEM: ONLINE       CPU: 486      MEMORY: 640KB|\n";
+        cout << " |================================================|\n";
+        cout << " |                  " << ORANGE << "YOUR TURN" << VERT << "                  | " << endl;
+        cout << " |------------------------------------------------|\n";
+        cout << " |[" << ORANGE << "OPTIONS" << VERT << "]                                       |\n";
+        cout << " |                                                |\n";
+        cout << " |[" << ORANGE << "0" << VERT << "]" << RED << " SHOOT THAT F%CKER" << VERT << "                           | \n";
+        cout << " |[" << ORANGE << "1" << VERT << "] SEE BOAT BOARD                              |\n";
+        cout << " |[" << ORANGE << "2" << VERT << "] SEE ATTACK BOARD                            |\n";
+        cout << " |================================================|\n";
+        cout << " |[" << ORANGE << "DEBUG OPTIONS" << VERT << "]                                 |\n";
+        cout << " |[x] SEE CPU ATTACK BOARD                        |\n";
+        cout << " |[x] SEE CPU BOAT BOARD                          |\n";
+        cout << " |[9] DON'T SHOW THIS STUPID BOARD EVER AGAIN     |\n";
+        cout << " |================================================|\n";
+        cout << " |                       PROPERTY OF KEVIN TRAMP  |\n";
+        cout << " +------------------------------------------------+\n";
+
+
+        int dashBoardChoice = -1;
+        cout << "CHOIX: " << ORANGE;
+        cin >> dashBoardChoice;
+        cout << RESET;
+
+
+        DashboardChoice(dashBoardChoice);
+    }
+    
+}
+
+void Player::DashboardChoice(int dashBoardChoice)
+{
+
+    if (dashBoardChoice == 0)//SHOOT THAT F%CKER 
+    {
+
+    }
+    if (dashBoardChoice == 1)//SEE BOAT BOARD 
+    {
+        system("cls");
+        m_instanceBoardBoat.Print();
+        Sleep(3000);
+        EnterDashboard();
+    }
+    if (dashBoardChoice == 2)//SEE ATTACK BOARD 
+    {
+        system("cls");
+        m_instanceBoardAttack.Print();
+        Sleep(3000);
+        EnterDashboard();
+    }
+    if (dashBoardChoice == 9)//DON'T SHOW THIS STUPID BOARD EVER AGAIN
+    {
+        system("cls");
+        m_enableDashBoard = false;
+    }
+}
+#pragma endregion
+
+

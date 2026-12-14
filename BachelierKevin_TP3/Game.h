@@ -33,7 +33,8 @@ private :
 
 /*
 -----------|BUG|---------------
-- Press O when isMerging
+- Envoyer un missile hors board
+Mettre a jour Attack board player
 */
 
 

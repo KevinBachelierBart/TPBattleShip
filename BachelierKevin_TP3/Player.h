@@ -20,6 +20,13 @@ public :
 	void WriteShotInBoardBoat(pair <int, int> Coordinates, char token);
 	bool IsTouched(pair<int, int> pairOfCoordinates);
 
+	//EFFECT
+	void EffectSendingMissile(pair<int, int>);
+	void EffectRecevingMissile();
+
+	//DASHBOARD
+	void EnterDashboard();
+	void DashboardChoice(int dashBoardChoice);
 
 
 private :
@@ -47,6 +54,9 @@ private :
 
 	//List
 	list<pair <int, int> > m_listPairMerging;
+
+	//DASHBOARD
+	bool m_enableDashBoard = true;
 
 
 	
