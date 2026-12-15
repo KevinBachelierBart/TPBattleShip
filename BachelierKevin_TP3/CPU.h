@@ -15,6 +15,8 @@ class CPU
 public:
 	void InitCPUBoard();
 	void PrintCPUBoards();
+	void PrintCPUBoardAttack();
+	void PrintCPUBoardBoat();
 	void PlaceCPUBoats();
 	void UpdateAttackBoard(pair<int, int>, bool playerIsTouched);
 
@@ -22,9 +24,15 @@ public:
 	bool IsTouched(pair<int, int> pairOfCoordinates);
 	pair<int, int> AttackPlayer();
 
+	//EFFECTS
+	void EffectTouchedPlayer(bool hasTouchedPlayer);
+
+
 private :
 	pair<int, int> RandomizeCase();
 	bool IsVertical();
+
+	
 
 	//Instances
 	BoardBoat m_instanceCPUBoardBoat;

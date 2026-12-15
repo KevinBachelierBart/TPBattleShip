@@ -46,9 +46,6 @@ void Game:: PreGameplay()
 
 	m_instancePlayer.MoveBoats();
 	m_instanceCPU.PlaceCPUBoats();
-	
-	//To delete
-	m_instanceCPU.PrintCPUBoards();
 }
 
 void Game::PlayerChoice()
@@ -77,7 +74,7 @@ void Game:: Gameplay()
 	{
 		if (m_playerTurn)
 		{
-			m_instancePlayer.EnterDashboard();
+			EnterDashboard();
 
 			pair<int, int> attackTarget = m_instancePlayer.Attack();
 
@@ -86,69 +83,41 @@ void Game:: Gameplay()
 
 			//Ecris le tir dans board attack de player
 			m_instancePlayer.WriteShotInBoardAttack(attackTarget, m_instanceCPU.IsTouched(attackTarget) ? 'X' : 'O');//Putain c'est beau
+
+			system("cls");
 		}
 		else
 		{
+			system("cls");
 			//CPU choisit coordonnes
 			pair<int, int> CPUAttackCoordinates = m_instanceCPU.AttackPlayer();
 			
+			//Effect Missile qui arrive sur le player
+			m_instancePlayer.EffectRecevingMissile(CPUAttackCoordinates);
+
 			//Verif si touche
-			bool isTouched = m_instancePlayer.IsTouched(CPUAttackCoordinates);
+			bool hasTouchedPlayer = m_instancePlayer.IsTouched(CPUAttackCoordinates);
 			
-			//Effect Missile
-			m_instancePlayer.EffectRecevingMissile();
-			
-			if (isTouched) 
-			{
-				string explosion[] =
-				{
-					"                    .",
-					"                   ...",
-					"                 . * .",
-					"              .  * * *  .",
-					"            *  *  BOOM  *  *",
-					"              * * * * *",
-					"           .  * * * * * *  .",
-					"         *  * * * * * * * *  *",
-					"       .  * * * * * * * * * *  .",
-					"          * * * * * * * * *",
-					"             * * * * *",
-					"                * * *",
-					"                   *"
-				};
-
-				for (int i = 0; i < 13; i++)
-				{
-					system("cls");
-
-					for (int j = 0; j <= i; j++)
-					{
-						cout << explosion[j] << endl;
-					}
-
-					Sleep(100);
-				}
-
-				Sleep(500);
-			}
-			else 
-			{
-				cout << "Pas touche" << endl;
-
-			}
+			cout << "Tu tappretes a mettre a jour le tableau attack CPU" <<endl;
+			cout << "Touche ? " << hasTouchedPlayer << endl;
+			cout << "Ou ? " << CPUAttackCoordinates.first << ";" << CPUAttackCoordinates.second << endl;
+			m_instancePlayer.PrintBoatsBoard();
 			system("pause");
-			//Met a jour son tableau
-			m_instanceCPU.UpdateAttackBoard(CPUAttackCoordinates, isTouched);
 
-			//Debug //Montre moi CPU tableau
-			m_instanceCPU.PrintCPUBoards();
+			//Met a jour  tableau CPU
+			m_instanceCPU.UpdateAttackBoard(CPUAttackCoordinates, hasTouchedPlayer);
+
+			
+			
+			//Effet Degats ou non
+			m_instanceCPU.EffectTouchedPlayer(hasTouchedPlayer);
+
+			
 
 			system("pause");
 		}
 		
 		m_playerTurn = !m_playerTurn;
-
-
 	}
 
 }
@@ -159,3 +128,94 @@ void Game::Endgame()
 	cout << "\033[36m"; cout << "****** Tu es actuellement dans Game:: Endgame() ********"; cout << "\033[0m"; cout << "" << endl;
 	//----------------------------------------------------------------------------------------
 }
+
+#pragma region Dashboard
+void Game::EnterDashboard()
+{
+	if (m_instancePlayer.m_enableDashBoard)
+	{
+		system("cls");
+		// Couleurs
+#define VERT "\033[38;5;46m"
+#define ORANGE "\033[38;5;208m"
+#define RED "\033[31m"
+#define RESET "\033[0m"
+
+		cout << VERT;
+		cout << "\033[1m";
+
+		cout << " +------------------------------------------------+\n";
+		cout << " | BATTLESHIP                        TERMINAL v4.8|\n";
+		cout << " |================================================|\n";
+		cout << " |SYSTEM: ONLINE       CPU: 486      MEMORY: 640KB|\n";
+		cout << " |================================================|\n";
+		cout << " |                  " << ORANGE << "YOUR TURN" << VERT << "                     | " << endl;
+		cout << " |------------------------------------------------|\n";
+		cout << " |[" << ORANGE << "OPTIONS" << VERT << "]                                       |\n";
+		cout << " |                                                |\n";
+		cout << " |[" << ORANGE << "0" << VERT << "]" << RED << " SHOOT THAT F%CKER" << VERT << "                           | \n";
+		cout << " |[" << ORANGE << "1" << VERT << "] SEE BOAT BOARD                              |\n";
+		cout << " |[" << ORANGE << "2" << VERT << "] SEE ATTACK BOARD                            |\n";
+		cout << " |================================================|\n";
+		cout << " |[" << ORANGE << "DEBUG OPTIONS" << VERT << "]                                 |\n";
+		cout << " |[7] SEE CPU ATTACK BOARD                        |\n";
+		cout << " |[8] SEE CPU BOAT BOARD                          |\n";
+		cout << " |[9] DON'T SHOW THIS STUPID BOARD EVER AGAIN     |\n";
+		cout << " |================================================|\n";
+		cout << " |                       PROPERTY OF KEVIN TRAMP  |\n";
+		cout << " +------------------------------------------------+\n";
+
+
+		int dashBoardChoice = -1;
+		cout << "CHOIX:" << ORANGE;
+		cin >> dashBoardChoice;
+		cout << RESET;
+
+
+		DashboardChoice(dashBoardChoice);
+	}
+
+}
+
+void Game::DashboardChoice(int dashBoardChoice)
+{
+	if (dashBoardChoice == 0)//SHOOT THAT F%CKER 
+	{
+		return;
+	}
+	if (dashBoardChoice == 1)//SEE BOAT BOARD 
+	{
+		system("cls");
+		m_instancePlayer.PrintBoatsBoard();
+		Sleep(3000);
+		EnterDashboard();
+	}
+	if (dashBoardChoice == 2)//SEE ATTACK BOARD 
+	{
+		system("cls");
+		m_instancePlayer.PrintAttackBoard();
+		Sleep(3000);
+		EnterDashboard();
+	}
+
+	if (dashBoardChoice == 7)//SEE CPU ATTACK BOARD  
+	{
+		system("cls");
+		m_instancePlayer.PrintAttackBoard();
+		Sleep(3000);
+		EnterDashboard();
+	}
+	if (dashBoardChoice == 8)//SEE CPU BOAT BOARD 
+	{
+		system("cls");
+		m_instanceCPU.PrintCPUBoardBoat();
+		Sleep(3000);
+		EnterDashboard();
+	}
+	if (dashBoardChoice == 9)//DON'T SHOW THIS STUPID BOARD EVER AGAIN
+	{
+		system("cls");
+		m_instancePlayer.m_enableDashBoard = false;
+	}
+}
+#pragma endregion

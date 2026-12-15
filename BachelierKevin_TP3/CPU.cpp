@@ -1,12 +1,13 @@
 #include "CPU.h"
 
+#pragma region LOGIC BOAT
 void CPU::InitCPUBoard()
 {
 	m_instanceCPUBoardBoat.Init();
 	m_instanceCPUBoardAttack.Init();
 }
 
-void CPU::PlaceCPUBoats() 
+void CPU::PlaceCPUBoats()
 {
 	for (int boat = 0; boat < 5; )
 	{
@@ -16,23 +17,23 @@ void CPU::PlaceCPUBoats()
 		// cout << "Bateau #" << boat << "tes coordonnes[" << randomPair.first << "; " << randomPair.second << "]" << endl;
 
 		bool isValidCases = true;
-		for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++) 
+		for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++)
 		{
 			//MAX Vertical here to add
 			isValidCases = m_instanceCPUBoardBoat.IsValidCase(randomPair.first, randomPair.second + sizeBoat) &&
-						  !m_instanceCPUBoardBoat.IsCaseOccupied(pair<int, int>(randomPair.first, randomPair.second + sizeBoat));
+				!m_instanceCPUBoardBoat.IsCaseOccupied(pair<int, int>(randomPair.first, randomPair.second + sizeBoat));
 			if (!isValidCases)
 				break;
 
 		}
-		
+
 		if (isValidCases)
 		{
 			// place le bateau actuel
 			m_instanceCPUBoardBoat.WriteBoatLocation(randomPair.first, randomPair.second, randomPair.first, randomPair.second + m_BoatsArray[boat] - 1);
 			boat++;
 		}
-		
+
 	}
 }
 
@@ -43,6 +44,20 @@ void CPU::PrintCPUBoards()
 	cout << "\033[35m" << "ceci sont les tableaux de ton CPU" << "\033[0m" << endl;
 	system("pause");
 }
+
+void CPU::PrintCPUBoardAttack()
+{
+	m_instanceCPUBoardAttack.Print();
+}
+
+void CPU::PrintCPUBoardBoat()
+{
+	m_instanceCPUBoardBoat.Print();
+}
+
+#pragma endregion
+
+
 
 pair<int, int> CPU::RandomizeCase()
 {
@@ -90,6 +105,7 @@ bool CPU::IsTouched(pair<int, int> pairOfCoordinates)
 		cout << "Precision : 0%\n";
 
 		Sleep(2000);
+		
 		return false;
 	}
 
@@ -104,9 +120,53 @@ pair<int,int> CPU::AttackPlayer()
 }
 
 
-//Cleanup
-void CPU::UpdateAttackBoard(pair<int, int>, bool playerIsTouched) 
+void CPU::UpdateAttackBoard(pair<int, int> CoordinatesPair, bool hasTouchedPlayer)
 {
+	char symbol = hasTouchedPlayer ? 'X' : 'O';
 
+	m_instanceCPUBoardAttack.SetCase(CoordinatesPair, symbol);
+	cout << "Case de tir ajoutee a CPUBoardAttack";
+	system("pause");
 }
+
+#pragma region EffectTouchedPlayer
+void CPU::EffectTouchedPlayer(bool hasTouchedPlayer) 
+{
+	if (hasTouchedPlayer) 
+	{
+		cout << "                    ." << endl;
+		cout << "                   ..." << endl;
+		cout << "                 . * ." << endl;
+		cout << "              .  * * *  ." << endl;
+		cout << "            *  *  BOOM  *  *" << endl;
+		cout << "              * * * * *" << endl;
+		cout << "           .  * * * * * *  ." << endl;
+		cout << "         *  * * * * * * * *  *" << endl;
+		cout << "       .  * * * * * * * * * *  ." << endl;
+		cout << "          * * * * * * * * *" << endl;
+		cout << "             * * * * *" << endl;
+		cout << "                * * *" << endl;
+		cout << "                   *" << endl;
+
+		Sleep(2000);
+	}
+	else
+	{
+		cout << "\033[38;5;39m";
+		cout << "             .                 " << endl;
+		cout << "          .     .              " << endl;
+		cout << "       ~~~~~~~~~~~~~           " << endl;
+		cout << "     ~~~~~~~~~~~~~~~~~         " << endl;
+		cout << "       ~~~~~~~~~~~~~           " << endl;
+		cout << "          ~~~~~                " << endl;
+		cout << "\033[0m";
+		cout << "\033[38;5;208m";
+		cout << "       TARGET MISSED           " << endl;
+		cout << "\033[0m";
+
+		Sleep(2000);
+	}
+}
+#pragma endregion
+
 

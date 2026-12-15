@@ -14,6 +14,8 @@ class Player
 public :
 	void InitPlayerBoard();
 	void PrintBoards();
+	void PrintAttackBoard();
+	void PrintBoatsBoard();
 	void MoveBoats();
 	pair<int, int> Attack();
 	void WriteShotInBoardAttack(pair <int, int> Coordinates, char token);
@@ -22,11 +24,12 @@ public :
 
 	//EFFECT
 	void EffectSendingMissile(pair<int, int>);
-	void EffectRecevingMissile();
+	void EffectRecevingMissile(pair<int, int> CPUAttackCoordinates);
 
 	//DASHBOARD
-	void EnterDashboard();
 	void DashboardChoice(int dashBoardChoice);
+	bool m_enableDashBoard = true;
+
 
 
 private :
@@ -54,13 +57,5 @@ private :
 
 	//List
 	list<pair <int, int> > m_listPairMerging;
-
-	//DASHBOARD
-	bool m_enableDashBoard = true;
-
-
-	
-	
-	
 };
 

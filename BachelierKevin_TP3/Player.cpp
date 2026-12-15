@@ -19,6 +19,16 @@ void Player::PrintBoards()
 	m_instanceBoardBoat.Print();
 }
 
+void Player::PrintAttackBoard() 
+{
+    m_instanceBoardAttack.Print();
+}
+
+void Player::PrintBoatsBoard()
+{
+    m_instanceBoardBoat.Print();
+}
+
 void Player::MoveBoats() 
 {
     system("cls");
@@ -308,8 +318,7 @@ bool Player::IsTouched(pair<int, int> pairOfCoordinates)
         return true;
     }
     else 
-    {        WriteShotInBoardBoat(pairOfCoordinates, 'O');
-        m_instanceBoardBoat.Print();
+    {   WriteShotInBoardBoat(pairOfCoordinates, 'O');
         return false;
     }
 }
@@ -338,101 +347,43 @@ void Player::EffectSendingMissile(pair<int, int> attackTarget)
         Sleep(25);
         currentLetter++;
     }
-    Sleep(1000);
+    Sleep(2000);
 }
 
-void  Player::EffectRecevingMissile() 
+void  Player::EffectRecevingMissile(pair<int, int> CPUAttackCoordinates)
 {
-    for (int i = 0;i < 10; i++) 
-    {
-
-        cout << "|" << endl;
-        Sleep(250);
-        if (i == 9) 
-        {
-
-            cout << "V" << endl;
-        }
-        
-    }
-}
-#pragma endregion
-
-#pragma region Dashboard
-void Player::EnterDashboard()
-{
-    if (m_enableDashBoard) 
-    {
-        system("cls");
-        // Couleurs
-#define VERT "\033[38;5;46m"
-#define ORANGE "\033[38;5;208m"
-#define RED "\033[31m"
-#define RESET "\033[0m"
-
-        cout << VERT;
-        cout << "\033[1m";
-
-        cout << " +------------------------------------------------+\n";
-        cout << " | BATTLESHIP                        TERMINAL v4.8|\n";
-        cout << " |================================================|\n";
-        cout << " |SYSTEM: ONLINE       CPU: 486      MEMORY: 640KB|\n";
-        cout << " |================================================|\n";
-        cout << " |                  " << ORANGE << "YOUR TURN" << VERT << "                  | " << endl;
-        cout << " |------------------------------------------------|\n";
-        cout << " |[" << ORANGE << "OPTIONS" << VERT << "]                                       |\n";
-        cout << " |                                                |\n";
-        cout << " |[" << ORANGE << "0" << VERT << "]" << RED << " SHOOT THAT F%CKER" << VERT << "                           | \n";
-        cout << " |[" << ORANGE << "1" << VERT << "] SEE BOAT BOARD                              |\n";
-        cout << " |[" << ORANGE << "2" << VERT << "] SEE ATTACK BOARD                            |\n";
-        cout << " |================================================|\n";
-        cout << " |[" << ORANGE << "DEBUG OPTIONS" << VERT << "]                                 |\n";
-        cout << " |[x] SEE CPU ATTACK BOARD                        |\n";
-        cout << " |[x] SEE CPU BOAT BOARD                          |\n";
-        cout << " |[9] DON'T SHOW THIS STUPID BOARD EVER AGAIN     |\n";
-        cout << " |================================================|\n";
-        cout << " |                       PROPERTY OF KEVIN TRAMP  |\n";
-        cout << " +------------------------------------------------+\n";
-
-
-        int dashBoardChoice = -1;
-        cout << "CHOIX: " << ORANGE;
-        cin >> dashBoardChoice;
-        cout << RESET;
-
-
-        DashboardChoice(dashBoardChoice);
-    }
     
-}
-
-void Player::DashboardChoice(int dashBoardChoice)
-{
-
-    if (dashBoardChoice == 0)//SHOOT THAT F%CKER 
-    {
-
-    }
-    if (dashBoardChoice == 1)//SEE BOAT BOARD 
+    for (int i = 0; i < 10; i++)
     {
         system("cls");
-        m_instanceBoardBoat.Print();
-        Sleep(3000);
-        EnterDashboard();
+        if (i == 0)
+        {
+            cout << "=====TIR SUR [" << CPUAttackCoordinates.first << ";" << CPUAttackCoordinates.second << "]=====" << endl;
+
+            system("pause");
+        }
+            
+        cout << "\033[38;5;196m";
+
+        for (int j = 0; j < i; j++)
+        {
+            cout << endl;
+        }
+
+        cout << "  /\\  " << endl;
+        cout << " |##| " << endl;
+        cout << " |##| " << endl;
+        cout << "  \\/  " << endl;
+
+        cout << "\033[0m";
+
+        Sleep(300);
     }
-    if (dashBoardChoice == 2)//SEE ATTACK BOARD 
-    {
-        system("cls");
-        m_instanceBoardAttack.Print();
-        Sleep(3000);
-        EnterDashboard();
-    }
-    if (dashBoardChoice == 9)//DON'T SHOW THIS STUPID BOARD EVER AGAIN
-    {
-        system("cls");
-        m_enableDashBoard = false;
-    }
+
+    system("cls");
 }
 #pragma endregion
+
+
 
 

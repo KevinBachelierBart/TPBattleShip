@@ -32,6 +32,9 @@ void BoardAttack::Print()//Ce tableau se printera pas sans le Init
 		cout << (char)(i + 65) << " | ";
 		for (int j = 0; j < m_boardAttack[i].size(); j++)
 		{
+			if (m_boardAttack[i][j] == 'X')
+				cout << "\033[31m";
+
 			cout << m_boardAttack[i][j] << " | ";
 
 		}

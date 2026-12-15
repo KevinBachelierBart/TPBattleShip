@@ -29,11 +29,17 @@ private :
 	//Gameplay
 	bool m_GameOver;
 
+
+	//DASHBOARD
+	void EnterDashboard();
+	void DashboardChoice(int dashBoardChoice);
+	
 };
 
 /*
+-----------|AJOUT A METTRE|---------------
+IA quand hit true
 -----------|BUG|---------------
-- Envoyer un missile hors board
 Mettre a jour Attack board player
 */
 
@@ -49,6 +55,7 @@ vector<vector<pair<int, int>> boatPositions;
  [ [ (5. 5), (5, 4), (5, 3) ] ]
 
 
- //MEMO Nettoye la liste au complet
+--MEMO------------------------ 
+Nettoye la liste au complet
 	//m_list.clear();
 */
