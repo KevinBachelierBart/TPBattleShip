@@ -35,8 +35,8 @@ void BoardAttack::Print()//Ce tableau se printera pas sans le Init
 			if (m_boardAttack[i][j] == 'X')
 				cout << "\033[31m";
 
-			cout << m_boardAttack[i][j] << " | ";
-
+			
+			cout << m_boardAttack[i][j] << "\033[0m" << " | ";
 		}
 		
 		if (i == 2)
@@ -50,6 +50,12 @@ void BoardAttack::Print()//Ce tableau se printera pas sans le Init
 		
 		cout << endl << "  |---------------------------------------|" << endl;
 	}
+}
+
+bool BoardAttack::IsCaseOccupied(pair<int, int> pairOfCoordinates)
+{
+	return m_boardAttack[pairOfCoordinates.first][pairOfCoordinates.second] == 'X' 
+		|| m_boardAttack[pairOfCoordinates.first][pairOfCoordinates.second] == 'O';
 }
 
 void BoardAttack::SetCase(pair <int, int> Coordinates, char token)

@@ -75,20 +75,40 @@ void Game:: Gameplay()
 		if (m_playerTurn)
 		{
 			EnterDashboard();
+			
+			pair<int, int> attackTarget;
+			int fakeMessage  = 0;
+			do
+			{
+				if (fakeMessage != 0) 
+				{
+					cout << "\033[31m" << "COORDONNES DEJA PRISES" << "\033[0m";
+					Sleep(500);
+				}
+				attackTarget=m_instancePlayer.Attack();
 
-			pair<int, int> attackTarget = m_instancePlayer.Attack();
+				fakeMessage++;
+			} while (m_instancePlayer.IsCaseBusy(attackTarget));
+			
 
 			//Effect
 			m_instancePlayer.EffectSendingMissile(attackTarget);
 
+			bool HasTouchedCPU = m_instanceCPU.IsTouched(attackTarget);
 			//Ecris le tir dans board attack de player
-			m_instancePlayer.WriteShotInBoardAttack(attackTarget, m_instanceCPU.IsTouched(attackTarget) ? 'X' : 'O');//Putain c'est beau
+			m_instancePlayer.WriteShotInBoardAttack(attackTarget, HasTouchedCPU ? 'X' : 'O');
 
+			//Ecris le tir dans le board des bateaux de CPU
+			m_instanceCPU.UpdateBoatsBoard(attackTarget, HasTouchedCPU);
+
+
+			
 			system("cls");
 		}
 		else
 		{
 			system("cls");
+			/*
 			//CPU choisit coordonnes
 			pair<int, int> CPUAttackCoordinates = m_instanceCPU.AttackPlayer();
 			
@@ -108,13 +128,13 @@ void Game:: Gameplay()
 			m_instanceCPU.UpdateAttackBoard(CPUAttackCoordinates, hasTouchedPlayer);
 
 			
-			
+			system("pause");
 			//Effet Degats ou non
 			m_instanceCPU.EffectTouchedPlayer(hasTouchedPlayer);
 
 			
 
-			system("pause");
+			system("pause");*/
 		}
 		
 		m_playerTurn = !m_playerTurn;

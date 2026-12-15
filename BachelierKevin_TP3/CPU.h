@@ -19,7 +19,7 @@ public:
 	void PrintCPUBoardBoat();
 	void PlaceCPUBoats();
 	void UpdateAttackBoard(pair<int, int>, bool playerIsTouched);
-
+	void UpdateBoatsBoard(pair<int, int> CoordinatesPair, bool hasTouchedPlayer);
 
 	bool IsTouched(pair<int, int> pairOfCoordinates);
 	pair<int, int> AttackPlayer();

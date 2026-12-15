@@ -119,7 +119,13 @@ pair<int,int> CPU::AttackPlayer()
 	return coordinates;
 }
 
+void CPU::UpdateBoatsBoard(pair<int, int> CoordinatesPair, bool hasBeenTouched)
+{
+	char symbol = hasBeenTouched ? 'X' : 'O';
 
+	m_instanceCPUBoardBoat.SetCase(CoordinatesPair.first, CoordinatesPair.second, symbol);
+
+}
 void CPU::UpdateAttackBoard(pair<int, int> CoordinatesPair, bool hasTouchedPlayer)
 {
 	char symbol = hasTouchedPlayer ? 'X' : 'O';

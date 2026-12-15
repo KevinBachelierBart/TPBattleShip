@@ -328,6 +328,11 @@ void Player::WriteShotInBoardBoat(pair <int, int> Coordinates, char token)
     m_instanceBoardBoat.SetCase(Coordinates.first,Coordinates.second, token);
 }
 
+bool Player::IsCaseBusy(pair<int, int> pairOfCoordinates)
+{
+    return m_instanceBoardAttack.IsCaseOccupied(pairOfCoordinates);
+}
+
 #pragma endregion
 
 #pragma region EFFECT

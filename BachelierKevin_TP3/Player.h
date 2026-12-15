@@ -21,6 +21,8 @@ public :
 	void WriteShotInBoardAttack(pair <int, int> Coordinates, char token);
 	void WriteShotInBoardBoat(pair <int, int> Coordinates, char token);
 	bool IsTouched(pair<int, int> pairOfCoordinates);
+	bool IsCaseBusy(pair<int, int> pairOfCoordinates);
+
 
 	//EFFECT
 	void EffectSendingMissile(pair<int, int>);
