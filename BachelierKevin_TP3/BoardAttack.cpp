@@ -34,18 +34,19 @@ void BoardAttack::Print()//Ce tableau se printera pas sans le Init
 		{
 			if (m_boardAttack[i][j] == 'X')
 				cout << "\033[31m";
-
+			if (m_boardAttack[i][j] == 'O')
+				cout << "\033[36m";
 			
 			cout << m_boardAttack[i][j] << "\033[0m" << " | ";
 		}
 		
 		if (i == 2)
 		{
-			cout << " X = Bateau touche";
+			cout << "\033[31m" << " X "<< "\033[0m"  << " = Bateau touche";
 		}
 		if (i == 4) 
 		{
-			cout << " O = Tir dans l'eau";
+			cout << "\033[36m" << " O " << "\033[0m" <<"= Tir dans l'eau";
 		}
 		
 		cout << endl << "  |---------------------------------------|" << endl;

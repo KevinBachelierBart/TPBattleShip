@@ -11,7 +11,7 @@ void Game::Run()
 
 	Init();//Cette fonction va initialiser joueurs
 
-	PreGameplay();//Preparation
+	//PreGameplay();//Preparation des bateaux
 	
 	PlayerChoice();//Choix du joueur
 	
@@ -74,8 +74,6 @@ void Game:: Gameplay()
 	{
 		if (m_playerTurn)
 		{
-			EnterDashboard();
-			
 			pair<int, int> attackTarget;
 			int fakeMessage  = 0;
 			do
@@ -94,7 +92,9 @@ void Game:: Gameplay()
 			//Effect
 			m_instancePlayer.EffectSendingMissile(attackTarget);
 
+			//Creation d un bool si tu as touche
 			bool HasTouchedCPU = m_instanceCPU.IsTouched(attackTarget);
+			
 			//Ecris le tir dans board attack de player
 			m_instancePlayer.WriteShotInBoardAttack(attackTarget, HasTouchedCPU ? 'X' : 'O');
 

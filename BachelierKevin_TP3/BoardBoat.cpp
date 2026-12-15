@@ -88,22 +88,27 @@ void BoardBoat::Print()//Ce tableau se printera pas sans le Init
 		{
 			cout << "\033[38;5;208m"<< "B" << "\033[0m" << " = Bateau";
 		}
-		if (i == 4)
+
+		if (m_allBoatsPlaced == false) 
 		{
-			cout << "------------CONSIGNES------------|";
+			if (i == 4)
+			{
+				cout << "------------CONSIGNES------------|";
+			}
+			if (i == 5)
+			{
+				cout << "WASD pour deplacer le bateau";
+			}
+			if (i == 6)
+			{
+				cout << "Presse o pour valider la position";
+			}
+			if (i == 7)
+			{
+				cout << "---------------------------------|";
+			}
 		}
-		if (i == 5)
-		{
-			cout << "WASD pour deplacer le bateau";
-		}
-		if (i == 6)
-		{
-			cout << "Presse o pour valider la position";
-		}
-		if (i == 7)
-		{
-			cout << "---------------------------------|";
-		}
+		
 		
 		if (!m_isMergingOverBoat)
 		{

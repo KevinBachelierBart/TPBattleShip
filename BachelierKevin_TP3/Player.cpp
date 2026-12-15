@@ -159,6 +159,8 @@ void Player::MoveBoats()
             }
         }
     }
+
+    m_instanceBoardBoat.m_allBoatsPlaced = true;
     system("cls");
     cout << "\033[36m";
     cout << "========================================" << endl;
@@ -277,12 +279,14 @@ pair<int,int> Player::Attack()
     do 
     {
         system("cls");
-        m_instanceBoardAttack.Print();
 
         cout << "+--------------------------------------+" << endl;
         cout << "|    Choisis une coordonnee de tir     |" << endl;
         cout << "|             Exemple : B4             |" << endl;
         cout << "+--------------------------------------+" << endl;
+        m_instanceBoardAttack.Print();
+        m_instanceBoardBoat.Print();
+        
         cin >> m_coordinateAttack;
 
         CoordinateLine = std::toupper(m_coordinateAttack[0]) - 'A';//Tranforme la minuscule si le cas en MAJ - string A et ca renvoie un int
@@ -338,21 +342,25 @@ bool Player::IsCaseBusy(pair<int, int> pairOfCoordinates)
 #pragma region EFFECT
 void Player::EffectSendingMissile(pair<int, int> attackTarget)
 {
-    string text = "Missile parti vers [" + std::to_string(attackTarget.first) + ";" + std::to_string(attackTarget.second) + "]";
-    cout << endl;
-
-    int currentLetter = 1;
-    while (currentLetter <= text.size())
+    for (int i = 0; i < 25; i++)
     {
         system("cls");
-        for (int i = 0; i < currentLetter; i++)
-        {
-            cout << text[i];
-        }
-        Sleep(25);
-        currentLetter++;
+
+        cout << "\n\n\n";
+        cout << string(i, ' ') << "       /\\\n";
+        cout << string(i, ' ') << "      |  |\n";
+        cout << string(i, ' ') << "      |  |=======>\n";
+        cout << string(i, ' ') << "      |__|\n";
+        cout << string(i, ' ') << "       \\/\n";
+
+        cout << "\n\nTarget : ["
+            << attackTarget.first << ";"
+            << attackTarget.second << "]";
+
+        Sleep(50);
+
+        system("cls");
     }
-    Sleep(2000);
 }
 
 void  Player::EffectRecevingMissile(pair<int, int> CPUAttackCoordinates)

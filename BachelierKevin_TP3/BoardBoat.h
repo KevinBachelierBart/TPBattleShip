@@ -21,7 +21,7 @@ public :
 
 	//Variables
 	bool m_isMergingOverBoat = false;
-
+	bool m_allBoatsPlaced = false;
 
 	//Only For UX
 	bool m_UX_CantRotate = false;

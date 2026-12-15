@@ -98,13 +98,18 @@ bool CPU::IsTouched(pair<int, int> pairOfCoordinates)
 	}
 	else 
 	{
-		cout << endl;
-		cout << "-------------------------\n";
-		cout << "          TIR RATE !\n";
-		cout << "-------------------------\n";
-		cout << "Precision : 0%\n";
-
-		Sleep(2000);
+		cout << "\033[38;5;39m";
+		cout << "             .                 " << endl;
+		cout << "          .     .              " << endl;
+		cout << "       ~~~~~~~~~~~~~           " << endl;
+		cout << "     ~~~~~~~~~~~~~~~~~         " << endl;
+		cout << "       ~~~~~~~~~~~~~           " << endl;
+		cout << "          ~~~~~                " << endl;
+		cout << "\033[0m";
+		cout << "\033[38;5;208m";
+		cout << "       TARGET MISSED           " << endl;
+		cout << "\033[0m";
+		Sleep(1000);
 		
 		return false;
 	}
@@ -170,7 +175,7 @@ void CPU::EffectTouchedPlayer(bool hasTouchedPlayer)
 		cout << "       TARGET MISSED           " << endl;
 		cout << "\033[0m";
 
-		Sleep(2000);
+		Sleep(1000);
 	}
 }
 #pragma endregion

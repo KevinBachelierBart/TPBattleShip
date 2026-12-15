@@ -39,6 +39,7 @@ private :
 /*
 -----------|AJOUT A METTRE|---------------
 IA quand hit true
+Dashboard a degager
 -----------|BUG|---------------
 Mettre a jour Attack board player
 */

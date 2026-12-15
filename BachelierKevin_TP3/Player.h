@@ -52,6 +52,7 @@ private :
 	string m_coordinateAttack;
 	bool m_isBoatVertical = false;
 	
+	
 
 	//MyBoats
 	// currentPlacing boat{0,1,2,3,4}
