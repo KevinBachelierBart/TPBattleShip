@@ -32,15 +32,15 @@ private :
 	bool m_gameOver;
 	bool m_keepPlaying = true;
 
-	//DASHBOARD
-	void EnterDashboard();
-	void DashboardChoice(int dashBoardChoice);
-	
+
+	////DASHBOARD NOT USED ANYMORE
+	//void EnterDashboard();
+	//void DashboardChoice(int dashBoardChoice);
 };
 
 /*
 -----------|AJOUT A METTRE|---------------
-IA quand hit true
+IA turn vertical 
 -----------|BUG|---------------
 Mettre a jour Attack board player
 */

@@ -10,7 +10,7 @@ void CPU::InitCPUBoard()
 void CPU::PlaceCPUBoats()
 {
 	//DEBUG TO DELETE
-	bool debugActive = true;
+	bool debugActive = false;
 	if (debugActive)
 	{
 		m_instanceCPUBoardBoat.DebugPlaceBoats();
@@ -30,21 +30,51 @@ void CPU::PlaceCPUBoats()
 		//Debug
 		// cout << "Bateau #" << boat << "tes coordonnes[" << randomPair.first << "; " << randomPair.second << "]" << endl;
 
+		bool isVertical = IsVertical();
+
 		bool isValidCases = true;
 		for (int sizeBoat = 0; sizeBoat < m_BoatsArray[boat]; sizeBoat++)
 		{
-			//MAX Vertical here to add
-			isValidCases = m_instanceCPUBoardBoat.IsValidCase(randomPair.first, randomPair.second + sizeBoat) &&
-				!m_instanceCPUBoardBoat.IsCaseOccupied(pair<int, int>(randomPair.first, randomPair.second + sizeBoat));
-			if (!isValidCases)
-				break;
+			int newRow = randomPair.first;
+			int newColumn = randomPair.second;
 
+			if (isVertical)
+			{
+				//A chaque tour j augmente la ligne de 1
+				newRow += sizeBoat;
+			}
+			else
+			{
+				//A chaque tour j augmente la colonne de 1
+				newColumn += sizeBoat;
+			}
+
+			//Code de Lavergne
+			if (!m_instanceCPUBoardBoat.IsValidCase(newRow, newColumn) ||
+				m_instanceCPUBoardBoat.IsCaseOccupied(pair<int, int>(newRow, newColumn)))
+			{
+				isValidCases = false;
+				break;
+			}
 		}
 
 		if (isValidCases)
 		{
-			// place le bateau actuel
-			m_instanceCPUBoardBoat.WriteBoatLocation(randomPair.first, randomPair.second, randomPair.first, randomPair.second + m_BoatsArray[boat] - 1);
+			int endRow = randomPair.first;
+			int endColumn = randomPair.second;
+
+			if (isVertical)//LLM
+			{
+				endRow += m_BoatsArray[boat] - 1;
+			}
+			else
+			{
+				endColumn += m_BoatsArray[boat] - 1;
+			}
+
+			m_instanceCPUBoardBoat.WriteBoatLocation(randomPair.first,randomPair.second,endRow,endColumn);
+
+			//Lavergne encore. L incrementation peut etre dans la boucle elle meme
 			boat++;
 		}
 
@@ -55,6 +85,9 @@ void CPU::PlaceCPUBoats()
 	{
 		m_maxHitNumber += m_BoatsArray[i];
 	}
+
+	PrintCPUBoardBoat();
+	system("pause");
 }
 
 void CPU::PrintCPUBoards()
@@ -154,6 +187,7 @@ bool CPU::IsDead()
 
 	return false;
 }
+
 pair<int,int> CPU::AttackPlayer() 
 {
 	pair<int, int> coordinates;
@@ -235,5 +269,90 @@ void CPU::ResetCPU()
 
 	m_instanceCPUBoardBoat.Reset();
 	m_instanceCPUBoardAttack.Reset();
+}
+
+pair<int, int> CPU::CalculateNextMove(pair<int, int> LastCoordinatesSuccess)
+{
+	vector<char> vectorDirections = {'N', 'S', 'E','W'};
+	
+	while (!vectorDirections.empty())
+	{
+		int randomIndex = rand() % vectorDirections.size();//Tu crees un random entre 0 et 4 puisque le vector fait 4
+														   //Mais si je mets size c est parce que je vais reduire le vector ensuite 
+														   //donc on met pas 4 hard code 
+														   //Car les index vont changes 
+
+		char randomDirection = vectorDirections[randomIndex];//si random = 2 alors char = 'E' (au 1er tour)
+
+		vectorDirections.erase(vectorDirections.begin() + randomIndex);//Degage cette direction du vector
+
+		pair<int, int> NextPairCoordinates;
+		if (randomDirection == 'N') 
+		{
+			NextPairCoordinates = { LastCoordinatesSuccess.first - 1, LastCoordinatesSuccess.second };
+		}
+		if (randomDirection == 'S')
+		{
+			NextPairCoordinates = { LastCoordinatesSuccess.first + 1, LastCoordinatesSuccess.second };
+		}
+		if (randomDirection == 'E')
+		{
+			NextPairCoordinates = { LastCoordinatesSuccess.first, LastCoordinatesSuccess.second+1 };
+		}
+		if (randomDirection == 'W')
+		{
+			NextPairCoordinates = { LastCoordinatesSuccess.first, LastCoordinatesSuccess.second-1 };
+		}
+		bool isValidCase = m_instanceCPUBoardBoat.IsValidCase(NextPairCoordinates.first, NextPairCoordinates.second);
+		if (isValidCase) 
+		{
+			bool isCaseOccupied = m_instanceCPUBoardAttack.IsCaseOccupied(NextPairCoordinates);
+			if (!isCaseOccupied)
+			{
+				return NextPairCoordinates;
+			}
+		}
+		else
+		{
+			//Next direction
+		}
+
+		
+	}
+
+	// Les 4 points cardinaux
+	int directions[4][2] =
+	{
+		{-1, 0}, // Haut
+		{ 1, 0}, // Bas
+		{ 0,-1}, // Gauche
+		{ 0, 1}  // Droite
+	};
+	
+	int randomDirection = rand() % 4;
+	
+	int randomRow = directions[randomDirection][0];
+	int randomColumn = directions[randomDirection][randomDirection];
+
+	for (int i = 0; i < 4; i++)
+	{
+		int newRow = NextCoordinates.first + directions[i][0];
+		int newColumn = NextCoordinates.second + directions[i][1];
+
+		// Vérification des limites
+		if (newRow < 0 || newRow >= 10 ||
+			newColumn < 0 || newColumn >= 10)
+		{
+			continue;
+		}
+
+		// Vérification si la case est libre
+		if (!m_instanceCPUBoardAttack.IsCaseOccupied(pair<int, int>(newRow, newColumn)))
+		{
+			return pair<int, int>(newRow, newColumn);
+		}
+	}
+
+	return pair<int, int>(-1, -1);
 }
 

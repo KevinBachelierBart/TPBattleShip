@@ -69,7 +69,7 @@ void Game:: Gameplay()
 			
 
 			//Effect
-			//m_instancePlayer.EffectSendingMissile(attackTarget);
+			m_instancePlayer.EffectSendingMissile(attackTarget);
 
 			//Creation d un bool si tu as touche
 			bool HasTouchedCPU = m_instanceCPU.IsTouched(attackTarget);
@@ -94,21 +94,28 @@ void Game:: Gameplay()
 		else
 		{
 			system("cls");
+			
 			//CPU choisit coordonnes random + check si deja pleine sur le attack board
-			pair<int, int> CPUAttackCoordinates = m_instanceCPU.AttackPlayer();
+			pair<int, int> CPUAttackCoordinates =m_instanceCPU.AttackPlayer();
+			
 			
 			//Effect Missile qui arrive sur le player
-			//m_instancePlayer.EffectRecevingMissile(CPUAttackCoordinates);
+			m_instancePlayer.EffectRecevingMissile(CPUAttackCoordinates);
 
 			//Verif si touche + effect selon le bool + ecriture dans le boardboat du player
 			bool hasTouchedPlayer = m_instancePlayer.IsTouched(CPUAttackCoordinates);
-			
+			if (hasTouchedPlayer) 
+			{
+				//pair<int, int> CPUNextCoordinate = m_instanceCPU.CalculateNextMove(CPUAttackCoordinates);
+			}
+
 			//Check si tu es mort
 			if (m_instancePlayer.IsDead()) 
 			{
 				m_gameOver = true;
 				break;
 			}
+
 
 			//Met a jour  tableau CPU
 			m_instanceCPU.UpdateAttackBoard(CPUAttackCoordinates, hasTouchedPlayer);
@@ -117,7 +124,7 @@ void Game:: Gameplay()
 		system("cls");
 
 		//Effect changement de joueur
-		/*for (int i = 0; i < 4; i++)
+		for (int i = 0; i < 4; i++)
 		{
 			system("cls");
 
@@ -136,7 +143,7 @@ void Game:: Gameplay()
 			cout << "       <<<<<<<<<<<<<<<<<<<<<<<" << endl;
 
 			Sleep(150);
-		}*/
+		}
 		m_playerTurn = !m_playerTurn;
 	}
 
@@ -187,6 +194,10 @@ void Game::Endgame()
 		m_keepPlaying = true;
 		Reset();
 	}
+
+
+
+
 }
 
 
@@ -202,92 +213,92 @@ void Game::Reset()
 }
 
 #pragma region Dashboard
-void Game::EnterDashboard()
-{
-	if (m_instancePlayer.m_enableDashBoard)
-	{
-		system("cls");
-		// Couleurs
-#define VERT "\033[38;5;46m"
-#define ORANGE "\033[38;5;208m"
-#define RED "\033[31m"
-#define RESET "\033[0m"
-
-		cout << VERT;
-		cout << "\033[1m";
-
-		cout << " +------------------------------------------------+\n";
-		cout << " | BATTLESHIP                        TERMINAL v4.8|\n";
-		cout << " |================================================|\n";
-		cout << " |SYSTEM: ONLINE       CPU: 486      MEMORY: 640KB|\n";
-		cout << " |================================================|\n";
-		cout << " |                  " << ORANGE << "YOUR TURN" << VERT << "                     | " << endl;
-		cout << " |------------------------------------------------|\n";
-		cout << " |[" << ORANGE << "OPTIONS" << VERT << "]                                       |\n";
-		cout << " |                                                |\n";
-		cout << " |[" << ORANGE << "0" << VERT << "]" << RED << " SHOOT THAT F%CKER" << VERT << "                           | \n";
-		cout << " |[" << ORANGE << "1" << VERT << "] SEE BOAT BOARD                              |\n";
-		cout << " |[" << ORANGE << "2" << VERT << "] SEE ATTACK BOARD                            |\n";
-		cout << " |================================================|\n";
-		cout << " |[" << ORANGE << "DEBUG OPTIONS" << VERT << "]                                 |\n";
-		cout << " |[7] SEE CPU ATTACK BOARD                        |\n";
-		cout << " |[8] SEE CPU BOAT BOARD                          |\n";
-		cout << " |[9] DON'T SHOW THIS STUPID BOARD EVER AGAIN     |\n";
-		cout << " |================================================|\n";
-		cout << " |                       PROPERTY OF KEVIN TRAMP  |\n";
-		cout << " +------------------------------------------------+\n";
-
-
-		int dashBoardChoice = -1;
-		cout << "CHOIX:" << ORANGE;
-		cin >> dashBoardChoice;
-		cout << RESET;
-
-
-		DashboardChoice(dashBoardChoice);
-	}
-
-}
-
-void Game::DashboardChoice(int dashBoardChoice)
-{
-	if (dashBoardChoice == 0)//SHOOT THAT F%CKER 
-	{
-		return;
-	}
-	if (dashBoardChoice == 1)//SEE BOAT BOARD 
-	{
-		system("cls");
-		m_instancePlayer.PrintBoatsBoard();
-		Sleep(3000);
-		EnterDashboard();
-	}
-	if (dashBoardChoice == 2)//SEE ATTACK BOARD 
-	{
-		system("cls");
-		m_instancePlayer.PrintAttackBoard();
-		Sleep(3000);
-		EnterDashboard();
-	}
-
-	if (dashBoardChoice == 7)//SEE CPU ATTACK BOARD  
-	{
-		system("cls");
-		m_instancePlayer.PrintAttackBoard();
-		Sleep(3000);
-		EnterDashboard();
-	}
-	if (dashBoardChoice == 8)//SEE CPU BOAT BOARD 
-	{
-		system("cls");
-		m_instanceCPU.PrintCPUBoardBoat();
-		Sleep(3000);
-		EnterDashboard();
-	}
-	if (dashBoardChoice == 9)//DON'T SHOW THIS STUPID BOARD EVER AGAIN
-	{
-		system("cls");
-		m_instancePlayer.m_enableDashBoard = false;
-	}
-}
+//void Game::EnterDashboard()
+//{
+//	if (m_instancePlayer.m_enableDashBoard)
+//	{
+//		system("cls");
+//		// Couleurs
+//#define VERT "\033[38;5;46m"
+//#define ORANGE "\033[38;5;208m"
+//#define RED "\033[31m"
+//#define RESET "\033[0m"
+//
+//		cout << VERT;
+//		cout << "\033[1m";
+//
+//		cout << " +------------------------------------------------+\n";
+//		cout << " | BATTLESHIP                        TERMINAL v4.8|\n";
+//		cout << " |================================================|\n";
+//		cout << " |SYSTEM: ONLINE       CPU: 486      MEMORY: 640KB|\n";
+//		cout << " |================================================|\n";
+//		cout << " |                  " << ORANGE << "YOUR TURN" << VERT << "                     | " << endl;
+//		cout << " |------------------------------------------------|\n";
+//		cout << " |[" << ORANGE << "OPTIONS" << VERT << "]                                       |\n";
+//		cout << " |                                                |\n";
+//		cout << " |[" << ORANGE << "0" << VERT << "]" << RED << " SHOOT THAT F%CKER" << VERT << "                           | \n";
+//		cout << " |[" << ORANGE << "1" << VERT << "] SEE BOAT BOARD                              |\n";
+//		cout << " |[" << ORANGE << "2" << VERT << "] SEE ATTACK BOARD                            |\n";
+//		cout << " |================================================|\n";
+//		cout << " |[" << ORANGE << "DEBUG OPTIONS" << VERT << "]                                 |\n";
+//		cout << " |[7] SEE CPU ATTACK BOARD                        |\n";
+//		cout << " |[8] SEE CPU BOAT BOARD                          |\n";
+//		cout << " |[9] DON'T SHOW THIS STUPID BOARD EVER AGAIN     |\n";
+//		cout << " |================================================|\n";
+//		cout << " |                       PROPERTY OF KEVIN TRAMP  |\n";
+//		cout << " +------------------------------------------------+\n";
+//
+//
+//		int dashBoardChoice = -1;
+//		cout << "CHOIX:" << ORANGE;
+//		cin >> dashBoardChoice;
+//		cout << RESET;
+//
+//
+//		DashboardChoice(dashBoardChoice);
+//	}
+//
+//}
+//
+//void Game::DashboardChoice(int dashBoardChoice)
+//{
+//	if (dashBoardChoice == 0)//SHOOT THAT F%CKER 
+//	{
+//		return;
+//	}
+//	if (dashBoardChoice == 1)//SEE BOAT BOARD 
+//	{
+//		system("cls");
+//		m_instancePlayer.PrintBoatsBoard();
+//		Sleep(3000);
+//		EnterDashboard();
+//	}
+//	if (dashBoardChoice == 2)//SEE ATTACK BOARD 
+//	{
+//		system("cls");
+//		m_instancePlayer.PrintAttackBoard();
+//		Sleep(3000);
+//		EnterDashboard();
+//	}
+//
+//	if (dashBoardChoice == 7)//SEE CPU ATTACK BOARD  
+//	{
+//		system("cls");
+//		m_instancePlayer.PrintAttackBoard();
+//		Sleep(3000);
+//		EnterDashboard();
+//	}
+//	if (dashBoardChoice == 8)//SEE CPU BOAT BOARD 
+//	{
+//		system("cls");
+//		m_instanceCPU.PrintCPUBoardBoat();
+//		Sleep(3000);
+//		EnterDashboard();
+//	}
+//	if (dashBoardChoice == 9)//DON'T SHOW THIS STUPID BOARD EVER AGAIN
+//	{
+//		system("cls");
+//		m_instancePlayer.m_enableDashBoard = false;
+//	}
+//}
 #pragma endregion

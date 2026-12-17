@@ -30,6 +30,9 @@ public:
 	//Death
 	bool IsDead();
 
+	//Test IA
+	pair<int, int> CalculateNextMove(pair<int, int> NextCoordinates);
+
 	//Reset
 	void ResetCPU();
 private :
@@ -50,6 +53,10 @@ private :
 	// currentPlacing boat{0,1,2,3,4}
 	int m_BoatsArray[5] = { 5,4,3,3,2 };
 
-	int m_maxHitNumber;
+	int m_maxHitNumber;//damage
+
+	//Test AI
+	bool m_isAISmart = false;//hehe
+	pair<int, int> m_lastShootLocation;
 };
 
