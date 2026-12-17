@@ -19,12 +19,31 @@ void BoardBoat::Init() //Creation d un tableau de 2 vectors
 	}
 }
 
+void BoardBoat::DebugPlaceBoats()//Peut degager
+{
+	
+	// Ligne A
+	WriteBoatLocation(0, 0, 0, 4); // Bateau de 5 cases
+
+	// Ligne B
+	WriteBoatLocation(1, 0, 1, 3); // Bateau de 4 cases
+
+	// Ligne C
+	WriteBoatLocation(2, 0, 2, 2); // Bateau de 3 cases
+
+	// Ligne D
+	WriteBoatLocation(3, 0, 3, 2); // Bateau de 3 cases
+
+	// Ligne E
+	WriteBoatLocation(4, 0, 4, 1); // Bateau de 2 cases
+}
+
 void BoardBoat::PrintPlacedBoats() 
 {
 	//list<vector<pair<int, int>>>::iterator == auto
 	//C est un iterator
-	//Le * veut dire l oppose de &iter
-	//QUE FAIS CETTE FONCTION ? Parcours une liste depuis le debut, jusqua la fin, dans cette liste, parcours le vector du debut a la fin
+	//Le * veut dire l oppose de &
+	//QUE FAIT CETTE FONCTION ? Parcours une liste depuis le debut, jusqua la fin, dans cette liste, parcours le vector du debut a la fin
 	for (list<vector<pair<int, int>>>::iterator iter = m_listBoatsSaved.begin(); iter != m_listBoatsSaved.end(); iter++)
 		// for (int eachBoat = 0; eachBoat < m_listBoatsSaved.size(); eachBoat++)//Pour chaque bateau dans la liste
 	{
@@ -39,7 +58,7 @@ void BoardBoat::PrintPlacedBoats()
 
 void BoardBoat::Print()//Ce tableau se printera pas sans le Init 
 {
-	cout << "====================BOATS BOARD======================" << endl << "   ";
+	cout << "=================BOATS BOARD===================" << endl << "   ";
 	if (m_isMergingOverBoat) 
 	{
 		cout << "\033[1;31m"
@@ -246,4 +265,22 @@ bool BoardBoat::IsBoatPositionAvailable(int iStart, int jStart, int iEnd, int jE
 	}
 
 	return true;
+}
+
+void BoardBoat::Reset()
+{
+	// Reset du tableau
+	for (int i = 0; i < m_boardBoat.size(); i++)
+	{
+		for (int j = 0; j < m_boardBoat[i].size(); j++)
+		{
+			m_boardBoat[i][j] = '~';
+		}
+	}
+
+	m_listBoatsSaved.clear();
+
+	m_isMergingOverBoat = false;
+	m_UX_CantRotate = false;
+	m_allBoatsPlaced = false;
 }

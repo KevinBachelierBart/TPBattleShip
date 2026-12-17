@@ -32,6 +32,8 @@ void main()
 	cout << "\033[0m";
 	cout << "" << endl;
 	
+	system("pause");
+
 	Game myGameClass;
 	myGameClass.Run();
 }

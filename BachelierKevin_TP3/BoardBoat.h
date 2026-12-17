@@ -10,7 +10,9 @@ class BoardBoat
 {
 public :
 	void Init();
-
+	
+	//Debug 
+	void DebugPlaceBoats();
 	void PrintPlacedBoats();
 	void Print();
 
@@ -28,6 +30,9 @@ public :
 
 	//LLM
 	bool IsBoatPositionAvailable(int iStart, int jStart, int iEnd, int jEnd);
+
+	//reset
+	void Reset();
 
 private:
 	bool IsInsideBoard(int iChecked, int jChecked);

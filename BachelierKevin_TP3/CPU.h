@@ -27,12 +27,17 @@ public:
 	//EFFECTS
 	void EffectTouchedPlayer(bool hasTouchedPlayer);
 
+	//Death
+	bool IsDead();
 
+	//Reset
+	void ResetCPU();
 private :
 	pair<int, int> RandomizeCase();
 	bool IsVertical();
 
-	
+	//HIT
+	void HitCounter();
 
 	//Instances
 	BoardBoat m_instanceCPUBoardBoat;
@@ -44,5 +49,7 @@ private :
 	//HisBoats
 	// currentPlacing boat{0,1,2,3,4}
 	int m_BoatsArray[5] = { 5,4,3,3,2 };
+
+	int m_maxHitNumber;
 };
 

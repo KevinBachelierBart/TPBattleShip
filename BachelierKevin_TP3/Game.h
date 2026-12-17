@@ -17,6 +17,7 @@ public:
 	void PreGameplay();
 	void Gameplay();
 	void Endgame();
+	void Reset();
 private :
 	Player m_instancePlayer;
 	CPU m_instanceCPU;
@@ -25,6 +26,7 @@ private :
 	//Player choice
 	char m_charPlayerTurn = ' ';
 	bool m_playerTurn = false;
+	bool m_playerHasWon = false;
 
 	//Gameplay
 	bool m_GameOver;
@@ -39,7 +41,6 @@ private :
 /*
 -----------|AJOUT A METTRE|---------------
 IA quand hit true
-Dashboard a degager
 -----------|BUG|---------------
 Mettre a jour Attack board player
 */

@@ -31,6 +31,19 @@ void Player::PrintBoatsBoard()
 
 void Player::MoveBoats() 
 {
+    //DEBUG TO DELETE
+    bool debugActive = false;
+    if (debugActive) 
+    {
+        m_instanceBoardBoat.DebugPlaceBoats();
+
+        for (int i = 0;i < 5;i++)
+        {
+            m_maxHitNumber += m_BoatsArray[i];
+        }
+        return;
+    }
+
     system("cls");
 	//----------------------------------------------------------------------------------------
 	cout << "\033[36m"; cout << "****** Tu es actuellement dans Player::PlaceBoats() ********"; cout << "\033[0m"; cout << "" << endl;
@@ -159,6 +172,10 @@ void Player::MoveBoats()
             }
         }
     }
+    for (int i = 0;i < 5;i++)
+    {
+        m_maxHitNumber += m_BoatsArray[i];
+    }
 
     m_instanceBoardBoat.m_allBoatsPlaced = true;
     system("cls");
@@ -279,11 +296,12 @@ pair<int,int> Player::Attack()
     do 
     {
         system("cls");
-
+        cout << "\033[38;5;46m";
         cout << "+--------------------------------------+" << endl;
         cout << "|    Choisis une coordonnee de tir     |" << endl;
         cout << "|             Exemple : B4             |" << endl;
         cout << "+--------------------------------------+" << endl;
+        cout << "\033[0m";
         m_instanceBoardAttack.Print();
         m_instanceBoardBoat.Print();
         
@@ -308,21 +326,52 @@ void Player::WriteShotInBoardAttack(pair <int, int> Coordinates, char token)
     m_instanceBoardAttack.SetCase(Coordinates, token);
 }
 
-bool Player::IsTouched(pair<int, int> pairOfCoordinates) 
+bool Player::IsTouched(pair<int, int> pairOfCoordinates) //player has been touched
 {
     if (m_instanceBoardBoat.IsCaseOccupied(pairOfCoordinates)) 
     {
-        cout << "================================" << endl;
-        cout << "       !!! WARNING !!!" << endl;
-        cout << "       !!!  GOT IT !!!" << endl;
-        cout << "================================" << endl;
+        HitCounter();
+        if (IsDead())
+        {
+            return true;
+        }
+
+        cout << endl;
+        cout << "          ." << endl;
+        cout << "         ..." << endl;
+        cout << "       .*****." << endl;
+        cout << "     .*********." << endl;
+        cout << "   .*************." << endl;
+        cout << "  ***" << "\033[31m" << "BOOOOM!****" << "\033[0m" << endl;
+        cout << "   '*************'" << endl;
+        cout << "     '*********'" << endl;
+        cout << "       '*****'" << endl;
+        cout << "         '...'" << endl;
+        cout << "           ." << endl;
 
         WriteShotInBoardBoat(pairOfCoordinates, 'X');
-        m_instanceBoardBoat.Print();
+
+        Sleep(1000);
         return true;
     }
     else 
-    {   WriteShotInBoardBoat(pairOfCoordinates, 'O');
+    {   
+        cout << "\033[38;5;39m";
+        cout << "             .                 " << endl;
+        cout << "          .     .              " << endl;
+        cout << "       ~~~~~~~~~~~~~           " << endl;
+        cout << "     ~~~~~~~~~~~~~~~~~         " << endl;
+        cout << "       ~~~~~~~~~~~~~           " << endl;
+        cout << "          ~~~~~                " << endl;
+        cout << "\033[0m";
+        cout << "\033[38;5;208m";
+        cout << "       TARGET MISSED           " << endl;
+        cout << "\033[0m";
+        
+        WriteShotInBoardBoat(pairOfCoordinates, 'O');
+        
+        Sleep(1000);
+        
         return false;
     }
 }
@@ -337,7 +386,22 @@ bool Player::IsCaseBusy(pair<int, int> pairOfCoordinates)
     return m_instanceBoardAttack.IsCaseOccupied(pairOfCoordinates);
 }
 
+void Player::HitCounter() 
+{
+    m_maxHitNumber--;
+}
+
 #pragma endregion
+
+bool Player::IsDead()
+{
+    if (m_maxHitNumber == 0)
+    {
+        return true;
+    }
+
+    return false;
+}
 
 #pragma region EFFECT
 void Player::EffectSendingMissile(pair<int, int> attackTarget)
@@ -369,12 +433,12 @@ void  Player::EffectRecevingMissile(pair<int, int> CPUAttackCoordinates)
     for (int i = 0; i < 10; i++)
     {
         system("cls");
-        if (i == 0)
+        /*if (i == 0)
         {
             cout << "=====TIR SUR [" << CPUAttackCoordinates.first << ";" << CPUAttackCoordinates.second << "]=====" << endl;
 
             system("pause");
-        }
+        }*/
             
         cout << "\033[38;5;196m";
 
@@ -390,12 +454,24 @@ void  Player::EffectRecevingMissile(pair<int, int> CPUAttackCoordinates)
 
         cout << "\033[0m";
 
-        Sleep(300);
+        Sleep(50);
     }
 
     system("cls");
 }
 #pragma endregion
+
+
+void Player::ResetPlayer()
+{
+    m_boatPlaced = false;
+    m_boatI = 0;
+    m_boatJ = 0;
+    m_isBoatVertical = false;
+
+    m_instanceBoardAttack.Reset();
+    m_instanceBoardBoat.Reset();
+}
 
 
 

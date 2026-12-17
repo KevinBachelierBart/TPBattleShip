@@ -9,6 +9,20 @@ void CPU::InitCPUBoard()
 
 void CPU::PlaceCPUBoats()
 {
+	//DEBUG TO DELETE
+	bool debugActive = false;
+	if (debugActive)
+	{
+		m_instanceCPUBoardBoat.DebugPlaceBoats();
+
+		for (int i = 0;i < 5;i++)
+		{
+			m_maxHitNumber += m_BoatsArray[i];
+		}
+		return;
+	}
+
+
 	for (int boat = 0; boat < 5; )
 	{
 
@@ -35,14 +49,18 @@ void CPU::PlaceCPUBoats()
 		}
 
 	}
+
+	m_maxHitNumber = 0;
+	for (int i = 0;i < 5;i++) 
+	{
+		m_maxHitNumber += m_BoatsArray[i];
+	}
 }
 
 void CPU::PrintCPUBoards()
 {
 	m_instanceCPUBoardAttack.Print();
 	m_instanceCPUBoardBoat.Print();
-	cout << "\033[35m" << "ceci sont les tableaux de ton CPU" << "\033[0m" << endl;
-	system("pause");
 }
 
 void CPU::PrintCPUBoardAttack()
@@ -72,10 +90,17 @@ bool CPU::IsVertical()
 	return rand() % 2; // 0 ou 1 0 = false , 1 = true;
 }
 
-bool CPU::IsTouched(pair<int, int> pairOfCoordinates)
+bool CPU::IsTouched(pair<int, int> pairOfCoordinates)//CPU vient de prendre un missile ou non
 {
 	if (m_instanceCPUBoardBoat.IsCaseOccupied(pairOfCoordinates))
 	{
+
+		HitCounter();
+		if (IsDead()) 
+		{
+			return true;
+		}
+
 		cout << endl;
 		cout << "          ." << endl;
 		cout << "         ..." << endl;
@@ -116,10 +141,32 @@ bool CPU::IsTouched(pair<int, int> pairOfCoordinates)
 
 	
 }
+void CPU::HitCounter() 
+{
+	m_maxHitNumber--;
+}
+bool CPU::IsDead() 
+{
+	if (m_maxHitNumber == 0)
+	{
+		return true;
+	}
 
+	return false;
+}
 pair<int,int> CPU::AttackPlayer() 
 {
-	pair<int, int> coordinates = RandomizeCase();
+	pair<int, int> coordinates;
+	bool caseBusy;
+	
+	do
+	{
+		coordinates = RandomizeCase();
+
+		caseBusy = m_instanceCPUBoardAttack.IsCaseOccupied(coordinates);
+		
+	} while (caseBusy);//Check if coordinate deja plein
+
 
 	return coordinates;
 }
@@ -131,16 +178,18 @@ void CPU::UpdateBoatsBoard(pair<int, int> CoordinatesPair, bool hasBeenTouched)
 	m_instanceCPUBoardBoat.SetCase(CoordinatesPair.first, CoordinatesPair.second, symbol);
 
 }
+
 void CPU::UpdateAttackBoard(pair<int, int> CoordinatesPair, bool hasTouchedPlayer)
 {
 	char symbol = hasTouchedPlayer ? 'X' : 'O';
 
 	m_instanceCPUBoardAttack.SetCase(CoordinatesPair, symbol);
-	cout << "Case de tir ajoutee a CPUBoardAttack";
-	system("pause");
+	//cout << "Case de tir ajoutee a CPUBoardAttack";
+	//PrintCPUBoardAttack();
+	//system("pause");
 }
 
-#pragma region EffectTouchedPlayer
+#pragma region EffectPlayerIsTouched
 void CPU::EffectTouchedPlayer(bool hasTouchedPlayer) 
 {
 	if (hasTouchedPlayer) 
@@ -180,4 +229,11 @@ void CPU::EffectTouchedPlayer(bool hasTouchedPlayer)
 }
 #pragma endregion
 
+void CPU::ResetCPU() 
+{
+	m_hasTouchedPreviousTurn = false;
+
+	m_instanceCPUBoardBoat.Reset();
+	m_instanceCPUBoardAttack.Reset();
+}
 

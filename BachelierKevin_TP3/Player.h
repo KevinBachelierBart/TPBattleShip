@@ -23,6 +23,9 @@ public :
 	bool IsTouched(pair<int, int> pairOfCoordinates);
 	bool IsCaseBusy(pair<int, int> pairOfCoordinates);
 
+	//Reset
+	void ResetPlayer();
+
 
 	//EFFECT
 	void EffectSendingMissile(pair<int, int>);
@@ -33,7 +36,8 @@ public :
 	bool m_enableDashBoard = true;
 
 
-
+	//Death
+	bool IsDead();
 private :
 	//Fonctions
 	void MoveBoatInsideBoard(int currentPlacingBoat, int dirI, int dirJ);
@@ -52,7 +56,9 @@ private :
 	string m_coordinateAttack;
 	bool m_isBoatVertical = false;
 	
-	
+	//HIT
+	void HitCounter();
+	int m_maxHitNumber;
 
 	//MyBoats
 	// currentPlacing boat{0,1,2,3,4}

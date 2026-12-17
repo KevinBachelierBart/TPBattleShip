@@ -20,7 +20,7 @@ void BoardAttack::Init() //Creation d un tableau de 2 vectors
 
 void BoardAttack::Print()//Ce tableau se printera pas sans le Init 
 {
-	cout << "==================ATTACK BOARD======================" << endl << "   ";;
+	cout << "\033[31m" << "================ATTACK BOARD===============" << "\033[0m" << endl << "   ";;
 	for (int j = 0; j < m_boardAttack.size(); j++)
 	{
 		cout << " " << j << "  ";
@@ -63,5 +63,17 @@ void BoardAttack::SetCase(pair <int, int> Coordinates, char token)
 {
 	m_boardAttack[Coordinates.first][Coordinates.second] = token;
 }
+
+void BoardAttack::Reset()
+{
+	for (int i = 0; i < m_boardAttack.size(); i++)
+	{
+		for (int j = 0; j < m_boardAttack[i].size(); j++)
+		{
+			m_boardAttack[i][j] = ' ';
+		}
+	}
+}
+
 
 
