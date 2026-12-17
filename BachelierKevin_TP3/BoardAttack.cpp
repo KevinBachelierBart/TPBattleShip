@@ -73,6 +73,8 @@ void BoardAttack::Reset()
 			m_boardAttack[i][j] = ' ';
 		}
 	}
+
+	m_boardAttack.clear();
 }
 
 

@@ -278,6 +278,7 @@ void BoardBoat::Reset()
 		}
 	}
 
+	m_boardBoat.clear();
 	m_listBoatsSaved.clear();
 
 	m_isMergingOverBoat = false;

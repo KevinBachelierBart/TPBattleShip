@@ -3,10 +3,6 @@
 
 void Game::Run()
 {
-	//----------------------------------------------------------------------------------------
-	cout << "\033[36m"; cout << "****** Tu es actuellement dans Game:: Run() ********"; cout << "\033[0m"; cout << "" << endl;
-	//----------------------------------------------------------------------------------------
-
 	while (m_keepPlaying) 
 	{
 		Init();//Cette fonction va initialiser joueurs
@@ -28,34 +24,18 @@ void Game::Run()
 
 void Game::Init()
 {
-	//----------------------------------------------------------------------------------------
-	cout << "\033[36m";cout << "****** Tu es actuellement dans Game:: Init() ********";cout << "\033[0m";cout << "" << endl;
-	//----------------------------------------------------------------------------------------
-	
 	m_instancePlayer.InitPlayerBoard();
 	m_instanceCPU.InitCPUBoard();
-
-	//----------------------------------------------------------------------------------------
-	cout << "\033[36m"; cout << "INITIALIZATION OVER"; cout << "\033[0m"; cout << "" << endl;
-	//----------------------------------------------------------------------------------------
-
 }
 
 void Game:: PreGameplay()
 {
-	//----------------------------------------------------------------------------------------
-	cout << "\033[36m"; cout << "****** Tu es actuellement dans Game:: PreGameplay() ********"; cout << "\033[0m"; cout << "" << endl;
-	//----------------------------------------------------------------------------------------
-
 	m_instancePlayer.MoveBoats();
 	m_instanceCPU.PlaceCPUBoats();
 }
 
 void Game::PlayerChoice()
 {
-	//----------------------------------------------------------------------------------------
-	cout << "\033[36m";cout << "****** Tu es actuellement dans Game:: PlayerChoice() ********"; cout << "\033[0m";cout << "" << endl;
-	//----------------------------------------------------------------------------------------
 	do
 	{
 		cout << "Veux-tu jouer en premier ? ";
@@ -69,10 +49,6 @@ void Game::PlayerChoice()
 
 void Game:: Gameplay()
 {
-	//----------------------------------------------------------------------------------------
-	cout << "\033[36m"; cout << "****** Tu es actuellement dans Game:: Gameplay() ********"; cout << "\033[0m"; cout << "" << endl;
-	//----------------------------------------------------------------------------------------
-
 	while (!m_gameOver) 
 	{
 		if (m_playerTurn)
@@ -84,7 +60,7 @@ void Game:: Gameplay()
 				if (fakeMessage != 0) 
 				{
 					cout << "\033[31m" << "COORDONNES DEJA PRISES" << "\033[0m";
-					Sleep(500);
+					Sleep(1500);
 				}
 				attackTarget=m_instancePlayer.Attack();
 
@@ -93,7 +69,7 @@ void Game:: Gameplay()
 			
 
 			//Effect
-			m_instancePlayer.EffectSendingMissile(attackTarget);
+			//m_instancePlayer.EffectSendingMissile(attackTarget);
 
 			//Creation d un bool si tu as touche
 			bool HasTouchedCPU = m_instanceCPU.IsTouched(attackTarget);
@@ -122,7 +98,7 @@ void Game:: Gameplay()
 			pair<int, int> CPUAttackCoordinates = m_instanceCPU.AttackPlayer();
 			
 			//Effect Missile qui arrive sur le player
-			m_instancePlayer.EffectRecevingMissile(CPUAttackCoordinates);
+			//m_instancePlayer.EffectRecevingMissile(CPUAttackCoordinates);
 
 			//Verif si touche + effect selon le bool + ecriture dans le boardboat du player
 			bool hasTouchedPlayer = m_instancePlayer.IsTouched(CPUAttackCoordinates);
@@ -141,7 +117,7 @@ void Game:: Gameplay()
 		system("cls");
 
 		//Effect changement de joueur
-		for (int i = 0; i < 4; i++)
+		/*for (int i = 0; i < 4; i++)
 		{
 			system("cls");
 
@@ -160,7 +136,7 @@ void Game:: Gameplay()
 			cout << "       <<<<<<<<<<<<<<<<<<<<<<<" << endl;
 
 			Sleep(150);
-		}
+		}*/
 		m_playerTurn = !m_playerTurn;
 	}
 
@@ -168,10 +144,6 @@ void Game:: Gameplay()
 
 void Game::Endgame() 
 {
-	//----------------------------------------------------------------------------------------
-	cout << "\033[36m"; cout << "****** Tu es actuellement dans Game:: Endgame() ********"; cout << "\033[0m"; cout << "" << endl;
-	//----------------------------------------------------------------------------------------
-
 	system("cls");
 	// Couleurs
 #define VERT "\033[38;5;46m"
@@ -189,12 +161,12 @@ void Game::Endgame()
 	cout << " |================================================|\n";
 	cout << " |SYSTEM: ONLINE       CPU: 486      MEMORY: 640KB|\n";
 	cout << " |================================================|\n";
-	cout << " |                  " << ORANGE << textWinner << VERT << "                     | " << endl;
+	cout << " |                  " << ORANGE << textWinner << VERT << "" << endl;
 	cout << " |------------------------------------------------|\n";
 	cout << " |[" << ORANGE << "OPTIONS" << VERT << "]                                       |\n";
 	cout << " |                                                |\n";
-	cout << " |[" << ORANGE << "0" << VERT << "] CLOSE THE APP                             |\n";
-	cout << " |[" << ORANGE << "1" << VERT << "]" << RED << " REPLAY" << VERT << "                           | \n";
+	cout << " |[" << ORANGE << "0" << VERT << "] CLOSE THE APP                               |\n";
+	cout << " |[" << ORANGE << "1" << VERT << "]" << RED << " REPLAY" << VERT << "                                      | \n";
 	cout << " |================================================|\n";
 	cout << " |================================================|\n";
 	cout << " |                       PROPERTY OF KEVIN TRAMP  |\n";
@@ -206,19 +178,15 @@ void Game::Endgame()
 	cin >> choiceKeepPlaying;
 	cout << RESET;
 
-	if (choiceKeepPlaying == 0)
+	if (choiceKeepPlaying == 0)//Quit
 	{
-		
+		m_keepPlaying = false;
 	}
-	else if(choiceKeepPlaying ==1)
+	else if(choiceKeepPlaying ==1)//Replay
 	{
 		m_keepPlaying = true;
 		Reset();
 	}
-
-
-
-
 }
 
 
@@ -227,6 +195,10 @@ void Game::Reset()
 	m_instancePlayer.ResetPlayer();
 	m_instanceCPU.ResetCPU();
 
+	m_gameOver = false;
+	m_playerHasWon = false;
+
+	system("cls");
 }
 
 #pragma region Dashboard

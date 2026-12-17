@@ -10,7 +10,7 @@ void CPU::InitCPUBoard()
 void CPU::PlaceCPUBoats()
 {
 	//DEBUG TO DELETE
-	bool debugActive = false;
+	bool debugActive = true;
 	if (debugActive)
 	{
 		m_instanceCPUBoardBoat.DebugPlaceBoats();

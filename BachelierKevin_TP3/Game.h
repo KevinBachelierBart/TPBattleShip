@@ -29,8 +29,8 @@ private :
 	bool m_playerHasWon = false;
 
 	//Gameplay
-	bool m_GameOver;
-
+	bool m_gameOver;
+	bool m_keepPlaying = true;
 
 	//DASHBOARD
 	void EnterDashboard();

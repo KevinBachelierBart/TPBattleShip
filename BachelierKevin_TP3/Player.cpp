@@ -469,8 +469,8 @@ void Player::ResetPlayer()
     m_boatJ = 0;
     m_isBoatVertical = false;
 
-    m_instanceBoardAttack.Reset();
     m_instanceBoardBoat.Reset();
+    m_instanceBoardAttack.Reset();
 }
 
 
