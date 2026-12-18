@@ -11,7 +11,7 @@ void Game::Run()
 	
 		PlayerChoice();//Choix du joueur
 	
-		Gameplay();//Deroulement de la partie
+		//Gameplay();//Deroulement de la partie
 
 		Endgame();
 	}
@@ -96,9 +96,24 @@ void Game:: Gameplay()
 			system("cls");
 			
 			//CPU choisit coordonnes random + check si deja pleine sur le attack board
-			pair<int, int> CPUAttackCoordinates =m_instanceCPU.AttackPlayer();
-			
-			
+			pair<int, int> CPUAttackCoordinates = m_instanceCPU.AttackPlayer();
+
+			if (m_instanceCPU.m_isAISmart)
+			{
+				if (CPUNextCoordinate.first != -1) 
+				{
+					CPUAttackCoordinates = CPUNextCoordinate;
+					m_instanceCPU.m_isAISmart = false;
+				}
+				else 
+				{
+					//CPU is smart but no case around to shoot so
+					pair<int, int> CPUAttackCoordinates = m_instanceCPU.AttackPlayer();
+					m_instanceCPU.m_isAISmart = false;
+				}
+			}
+			cout << "CPU tire sur [" << CPUAttackCoordinates.first << ";" << CPUAttackCoordinates.second << "]" << endl;
+			system("pause");
 			//Effect Missile qui arrive sur le player
 			m_instancePlayer.EffectRecevingMissile(CPUAttackCoordinates);
 
@@ -106,7 +121,7 @@ void Game:: Gameplay()
 			bool hasTouchedPlayer = m_instancePlayer.IsTouched(CPUAttackCoordinates);
 			if (hasTouchedPlayer) 
 			{
-				//pair<int, int> CPUNextCoordinate = m_instanceCPU.CalculateNextMove(CPUAttackCoordinates);
+				CPUNextCoordinate = m_instanceCPU.CalculateNextMove(CPUAttackCoordinates);
 			}
 
 			//Check si tu es mort
@@ -158,7 +173,7 @@ void Game::Endgame()
 #define RED "\033[31m"
 #define RESET "\033[0m"
 	std::string textWinner;
-	m_playerHasWon == true ? textWinner = "BRAVO ! YOU WON !" : "YOU LOST...";
+	m_playerHasWon == true ? textWinner = "BRAVO ! YOU WON !" : textWinner ="YOU LOST...";
 
 	cout << VERT;
 	cout << "\033[1m";

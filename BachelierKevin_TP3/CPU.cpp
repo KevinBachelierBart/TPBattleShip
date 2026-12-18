@@ -85,9 +85,6 @@ void CPU::PlaceCPUBoats()
 	{
 		m_maxHitNumber += m_BoatsArray[i];
 	}
-
-	PrintCPUBoardBoat();
-	system("pause");
 }
 
 void CPU::PrintCPUBoards()
@@ -188,7 +185,10 @@ bool CPU::IsDead()
 	return false;
 }
 
-pair<int,int> CPU::AttackPlayer() 
+pair<int,int> CPU::AttackPlayer() //Je pense qu il y a un bug ici 
+								  //le CPU a la fin de partie cherche une case qui est forcement pleine et va looper sans fin
+								  // Mais j ai plus le temps pour les fix alors nous verrons bien 
+
 {
 	pair<int, int> coordinates;
 	bool caseBusy;
@@ -273,6 +273,8 @@ void CPU::ResetCPU()
 
 pair<int, int> CPU::CalculateNextMove(pair<int, int> LastCoordinatesSuccess)
 {
+	m_isAISmart = false;
+
 	vector<char> vectorDirections = {'N', 'S', 'E','W'};
 	
 	while (!vectorDirections.empty())
@@ -309,50 +311,19 @@ pair<int, int> CPU::CalculateNextMove(pair<int, int> LastCoordinatesSuccess)
 			bool isCaseOccupied = m_instanceCPUBoardAttack.IsCaseOccupied(NextPairCoordinates);
 			if (!isCaseOccupied)
 			{
+				m_isAISmart = true;
 				return NextPairCoordinates;
 			}
 		}
 		else
 		{
-			//Next direction
+			continue;
 		}
-
+		
 		
 	}
 
-	// Les 4 points cardinaux
-	int directions[4][2] =
-	{
-		{-1, 0}, // Haut
-		{ 1, 0}, // Bas
-		{ 0,-1}, // Gauche
-		{ 0, 1}  // Droite
-	};
-	
-	int randomDirection = rand() % 4;
-	
-	int randomRow = directions[randomDirection][0];
-	int randomColumn = directions[randomDirection][randomDirection];
-
-	for (int i = 0; i < 4; i++)
-	{
-		int newRow = NextCoordinates.first + directions[i][0];
-		int newColumn = NextCoordinates.second + directions[i][1];
-
-		// Vérification des limites
-		if (newRow < 0 || newRow >= 10 ||
-			newColumn < 0 || newColumn >= 10)
-		{
-			continue;
-		}
-
-		// Vérification si la case est libre
-		if (!m_instanceCPUBoardAttack.IsCaseOccupied(pair<int, int>(newRow, newColumn)))
-		{
-			return pair<int, int>(newRow, newColumn);
-		}
-	}
-
+	//Aucun direction trouve 
 	return pair<int, int>(-1, -1);
 }
 

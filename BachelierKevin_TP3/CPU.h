@@ -32,7 +32,7 @@ public:
 
 	//Test IA
 	pair<int, int> CalculateNextMove(pair<int, int> NextCoordinates);
-
+	bool m_isAISmart = false;//hehe
 	//Reset
 	void ResetCPU();
 private :
@@ -55,8 +55,7 @@ private :
 
 	int m_maxHitNumber;//damage
 
-	//Test AI
-	bool m_isAISmart = false;//hehe
-	pair<int, int> m_lastShootLocation;
+	
+
 };
 

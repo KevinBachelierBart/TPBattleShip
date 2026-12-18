@@ -32,7 +32,8 @@ private :
 	bool m_gameOver;
 	bool m_keepPlaying = true;
 
-
+	//CPU
+	pair<int, int> CPUNextCoordinate;
 	////DASHBOARD NOT USED ANYMORE
 	//void EnterDashboard();
 	//void DashboardChoice(int dashBoardChoice);
